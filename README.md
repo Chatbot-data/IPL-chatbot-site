@@ -4,7 +4,7 @@ Personal project website for my MSc Computer Science project, the **IPL Data-Que
 
 Built with **Tailwind CSS** and deployed on **GitHub Pages**.
 
-**Live site:** https://YOUR-USERNAME.github.io/ipl-chatbot-site/
+**Live site:** https://chatbot-data.github.io/IPL-chatbot-site/
 
 ## Pages
 
@@ -19,15 +19,18 @@ Built with **Tailwind CSS** and deployed on **GitHub Pages**.
 
 ## Project structure
 
+All files sit in the repository root so the site can be uploaded through the GitHub website in one step.
+
 ```
-├── index.html, architecture.html, build.html, testing.html, journey.html, about.html
-├── src/input.css        Tailwind source (directives + custom components)
-├── dist/output.css      Compiled, minified Tailwind CSS (used by the pages)
-├── tailwind.config.js   Theme: colours, fonts, content paths
-├── assets/img/          Figures from the project report
-├── assets/js/main.js    Mobile menu, figure lightbox, table-of-contents highlight
-├── package.json         Build scripts
-└── .nojekyll            Tells GitHub Pages to serve files as-is
+index.html, architecture.html, build.html, testing.html, journey.html, about.html   Pages
+input.css            Tailwind source (directives + custom components)
+output.css           Compiled, minified Tailwind CSS used by the pages
+tailwind.config.js   Theme: colours, fonts, content paths
+main.js              Mobile menu, figure lightbox, table-of-contents highlight
+fig-*.png            Figures from the project report
+favicon.svg          Site icon
+package.json         Build scripts
+.nojekyll            Tells GitHub Pages to serve files as-is
 ```
 
 ## Working on the styles
@@ -38,32 +41,13 @@ npm run dev     # rebuilds dist/output.css on every change
 npm run build   # minified production build
 ```
 
-`dist/output.css` is committed so GitHub Pages can serve the site without a build step. Run `npm run build` before you push style changes.
+`output.css` is committed so GitHub Pages can serve the site without a build step. Run `npm run build` before you push style changes.
 
-## Deploying to GitHub Pages
+## Deployment
 
-1. Create a new **public** repository on GitHub named `ipl-chatbot-site`.
-2. Push this folder (don't push `node_modules`, which `.gitignore` already excludes):
-   ```bash
-   git init
-   git add .
-   git commit -m "Personal project website (Tailwind CSS)"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/ipl-chatbot-site.git
-   git push -u origin main
-   ```
-   Or, without the command line, go to **Add file → Upload files** on the repo page, drag in everything except `node_modules`, and commit.
-3. In the repo, go to **Settings → Pages**. Under *Build and deployment*, set **Source: Deploy from a branch**, **Branch: `main` / `(root)`**, then **Save**.
-4. Wait 1–2 minutes and refresh. The live URL appears at the top of the Pages settings:
-   `https://YOUR-USERNAME.github.io/ipl-chatbot-site/`
-5. Submit that URL.
+Hosted on GitHub Pages from the `main` branch, root folder (Settings → Pages → Deploy from a branch).
 
-## Before submitting
-
-- [ ] Replace `YOUR-USERNAME` with your GitHub username in this README, and swap the chatbot source-code link (`https://github.com/YOUR-USERNAME/ipl-chatbot`) for your real repo. To do it in every page at once:
-  `sed -i 's#https://github.com/YOUR-USERNAME/ipl-chatbot#https://github.com/<you>/<repo>#g' *.html`
-- [ ] Open the live URL on a phone and a laptop and check every page in the nav.
-- [ ] Add the live URL to the repo's *About* section (the gear icon on the repo page).
+Repository: https://github.com/Chatbot-data/IPL-chatbot-site
 
 ---
 Mahanandi Reddy · MSc Computer Science · University of East London · 2026

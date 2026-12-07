@@ -8,12 +8,12 @@
 <meta name="author" content="Mahanandi Reddy">
 <meta property="og:title" content="Testing & Results | IPL Data-Query Chatbot">
 <meta property="og:description" content="Test matrix, 36 automated tests, evaluation results and logging for the IPL Data-Query Chatbot.">
-<meta property="og:image" content="assets/img/architecture.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="fig-architecture.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dist/output.css">
+<link rel="stylesheet" href="output.css">
 </head>
 <body>
 
@@ -92,25 +92,25 @@
   <div class="mt-6">
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 9. Validator test run: 17 tests passed." aria-label="Enlarge: Validator test run: 17 tests passed.">
-    <img src="assets/img/tests-validator.png" alt="Validator test run: 17 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-tests-validator.png" alt="Validator test run: 17 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 9. </span>Validator test run: 17 tests passed.</figcaption>
 </figure><p class='prose-p'>For the database tests I deliberately skipped the validator and sent write statements straight to the database, comparing row counts before and after, to prove the read-only layer protects the data on its own.</p>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 10. Database safety test run: writes are refused even without the validator." aria-label="Enlarge: Database safety test run: writes are refused even without the validator.">
-    <img src="assets/img/tests-database.png" alt="Database safety test run: writes are refused even without the validator." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-tests-database.png" alt="Database safety test run: writes are refused even without the validator." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 10. </span>Database safety test run: writes are refused even without the validator.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 11. End-to-end test run: TC01–TC10 and robustness tests all passed." aria-label="Enlarge: End-to-end test run: TC01–TC10 and robustness tests all passed.">
-    <img src="assets/img/tests-end-to-end.png" alt="End-to-end test run: TC01–TC10 and robustness tests all passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-tests-end-to-end.png" alt="End-to-end test run: TC01–TC10 and robustness tests all passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 11. </span>End-to-end test run: TC01–TC10 and robustness tests all passed.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 12. Full test suite: 36 tests passed." aria-label="Enlarge: Full test suite: 36 tests passed.">
-    <img src="assets/img/tests-full-suite.png" alt="Full test suite: 36 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-tests-full-suite.png" alt="Full test suite: 36 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 12. </span>Full test suite: 36 tests passed.</figcaption>
 </figure></div>
@@ -129,7 +129,7 @@
                   
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 13. Real output of the evaluation script." aria-label="Enlarge: Real output of the evaluation script.">
-    <img src="assets/img/evaluation-output.png" alt="Real output of the evaluation script." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-evaluation-output.png" alt="Real output of the evaluation script." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 13. </span>Real output of the evaluation script.</figcaption>
 </figure>
@@ -151,7 +151,7 @@
   <div class="mt-6"><p class='prose-p'>The chatbot writes every request to a log file with its status, SQL and question. I used this log to find mistakes and check my fixes.</p>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 14. Extract from the application log written during evaluation." aria-label="Enlarge: Extract from the application log written during evaluation.">
-    <img src="assets/img/app-log.png" alt="Extract from the application log written during evaluation." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-app-log.png" alt="Extract from the application log written during evaluation." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 14. </span>Extract from the application log written during evaluation.</figcaption>
 </figure></div>
@@ -173,7 +173,7 @@
     <div>
       <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site" class="hover:text-white" target="_blank" rel="noopener">Project on GitHub &nearr;</a></li>
         <li>Mahanandi Reddy &middot; MSc Computer Science</li>
         <li>University of East London &middot; 2026</li>
       </ul>
@@ -190,6 +190,6 @@
     <p class="mt-3 text-center text-sm text-slate-300"></p>
   </div>
 </div>
-<script src="assets/js/main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

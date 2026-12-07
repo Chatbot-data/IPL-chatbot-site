@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply text-slate-900 tracking-tight;
+  }
+  :not(pre) > code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800;
+  }
+  ::selection {
+    @apply bg-accent/30;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-accent-dark;
+  }
+  .section-title {
+    @apply mt-2 text-2xl font-bold sm:text-3xl;
+  }
+  .lead {
+    @apply mt-4 max-w-prose text-base leading-7 text-slate-600 sm:text-lg sm:leading-8;
+  }
+  .prose-p {
+    @apply max-w-prose leading-7;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+  }
+  .nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white;
+  }
+  .nav-link-active {
+    @apply bg-white/10 text-white;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-pitch-950 shadow-lg shadow-accent/20 transition hover:bg-sky-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10;
+  }
+  .figure-frame {
+    @apply block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+  .figcap {
+    @apply mt-3 text-sm leading-6 text-slate-500;
+  }
+  .data-table {
+    @apply w-full min-w-[36rem] border-collapse text-left text-sm;
+  }
+  .data-table th {
+    @apply border-b border-slate-200 bg-slate-100 px-4 py-3 font-semibold text-slate-900;
+  }
+  .data-table td {
+    @apply border-b border-slate-100 px-4 py-3 align-top;
+  }
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+  .code-block {
+    @apply overflow-x-auto rounded-xl bg-pitch-950 p-4 font-mono text-[13px] leading-6 text-slate-200;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .toc-link {
+    @apply block rounded-lg px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+}
