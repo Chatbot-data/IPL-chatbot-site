@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design | IPL Data-Query Chatbot</title>
+<meta name="description" content="System architecture, data model, workflow and safety design of the IPL Data-Query Chatbot.">
+<meta name="author" content="Mahanandi Reddy">
+<meta property="og:title" content="Design | IPL Data-Query Chatbot">
+<meta property="og:description" content="System architecture, data model, workflow and safety design of the IPL Data-Query Chatbot.">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pitch-900/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
+      <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
+    </a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main"><a href="index.html" class="nav-link ">Home</a><a href="architecture.html" class="nav-link nav-link-active" aria-current=page>Design</a><a href="build.html" class="nav-link ">Build</a><a href="testing.html" class="nav-link ">Testing &amp; Results</a><a href="journey.html" class="nav-link ">Journey</a><a href="about.html" class="nav-link ">Run &amp; About</a></nav>
+    <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Testing &amp; Results</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
+  </nav>
+</header>
+<main id="main">
+
+<div class="relative overflow-hidden bg-pitch-900">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.18),transparent_55%)]"></div>
+  <div class="container-page relative py-14 sm:py-16">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent">System architecture &amp; design</p>
+    <h1 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">How the chatbot is designed</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">Architecture, components, data model, workflow and the defence-in-depth approach that keeps the database safe.</p>
+    <div class="mt-6 h-1 w-14 rounded-full bg-accent"></div>
+  </div>
+</div>
+<div class="container-page grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <aside class="hidden lg:block">
+    <nav class="sticky top-24" data-toc aria-label="On this page">
+      <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">On this page</p>
+      <a class="toc-link" href="#overview">Overview</a><a class="toc-link" href="#components">Components</a><a class="toc-link" href="#data-model">Data model</a><a class="toc-link" href="#workflow">Workflow</a><a class="toc-link" href="#safety">Safety design</a>
+    </nav>
+  </aside>
+  <div class="min-w-0">
+<section id="overview" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Design principle</p>
+  <h2 class="section-title">The model proposes; the database decides</h2>
+  
+  <div class="mt-6"><p class="prose-p">I designed the system so that the language model and the database each do the job they are best at. The model interprets the question and proposes one SQL query. SQLite does all filtering and calculation. The final answer is built only from the rows returned, so the chatbot cannot state a statistic that is not in the data.</p>
+                
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 1. High-level architecture: question → interface → LLM → validation → SQLite → answer." aria-label="Enlarge: High-level architecture: question → interface → LLM → validation → SQLite → answer.">
+    <img src="assets/img/architecture.png" alt="High-level architecture: question → interface → LLM → validation → SQLite → answer." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 1. </span>High-level architecture: question → interface → LLM → validation → SQLite → answer.</figcaption>
+</figure></div>
+</section>
+<section id="components" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Components</p>
+  <h2 class="section-title">What each module is responsible for</h2>
+  <p class='lead'>The program is split into small modules, each with one job, so each part can be built and tested on its own.</p>
+  <div class="mt-6">
+<div class="my-6"><p class='mb-3 text-sm font-semibold text-slate-900'>Table 2. System components</p>
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="data-table"><thead><tr><th scope='col'>Component</th><th scope='col'>Module</th><th scope='col'>Responsibility</th></tr></thead><tbody><tr><td class='font-semibold text-slate-900'>Streamlit interface</td><td class=''><code>app.py</code></td><td class=''>Collects questions, shows answers, tables, generated SQL and status.</td></tr><tr><td class='font-semibold text-slate-900'>Pipeline</td><td class=''><code>chatbot.py</code></td><td class=''>Runs the steps in order and returns a ChatResult with status and timing.</td></tr><tr><td class='font-semibold text-slate-900'>Scope check</td><td class=''><code>chatbot.py</code></td><td class=''>Rejects seasons outside 2008&ndash;2024 before calling the model.</td></tr><tr><td class='font-semibold text-slate-900'>Prompt and LLM layer</td><td class=''><code>llm.py</code></td><td class=''>Builds a schema-aware prompt and gets one candidate SQL query.</td></tr><tr><td class='font-semibold text-slate-900'>SQL validator</td><td class=''><code>validator.py</code></td><td class=''>Parses SQL with sqlglot; allows one SELECT on allowed tables; adds a row limit.</td></tr><tr><td class='font-semibold text-slate-900'>Database</td><td class=''><code>database.py</code></td><td class=''>Read-only SQLite connection with an authorizer and query timeout.</td></tr><tr><td class='font-semibold text-slate-900'>Response formatter</td><td class=''><code>formatter.py</code></td><td class=''>Describes the returned rows without adding facts.</td></tr></tbody></table>
+  </div>
+</div></div>
+</section>
+<section id="data-model" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Data model</p>
+  <h2 class="section-title">Two tables linked by match ID</h2>
+  
+  <div class="mt-6"><div class="grid gap-6 md:grid-cols-2">
+                    <div class="card"><p class="font-mono text-sm font-semibold text-accent-dark">matches</p><p class="mt-2 text-sm leading-6">One row per match: season, date, teams, venue, winner and result.</p></div>
+                    <div class="card"><p class="font-mono text-sm font-semibold text-accent-dark">deliveries</p><p class="mt-2 text-sm leading-6">One row per ball: innings, over, batter, bowler, runs, extras and wickets.</p></div>
+                  </div>
+                  <p class="mt-5 prose-p">The tables are joined on <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm">deliveries.match_id = matches.id</code>.</p>
+                  
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 2. Conceptual IPL data model." aria-label="Enlarge: Conceptual IPL data model.">
+    <img src="assets/img/data-model.png" alt="Conceptual IPL data model." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 2. </span>Conceptual IPL data model.</figcaption>
+</figure></div>
+</section>
+<section id="workflow" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Workflow</p>
+  <h2 class="section-title">From question to answer</h2>
+  
+  <div class="mt-6"><p class="prose-p">Each step can stop the process with a clear message. Questions outside the dataset&rsquo;s seasons are caught before the model is called, and any SQL that fails validation follows the rejected-query path instead of reaching the database.</p>
+                  
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 3. Natural-language-to-SQL workflow, including the rejected-query path." aria-label="Enlarge: Natural-language-to-SQL workflow, including the rejected-query path.">
+    <img src="assets/img/workflow.png" alt="Natural-language-to-SQL workflow, including the rejected-query path." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 3. </span>Natural-language-to-SQL workflow, including the rejected-query path.</figcaption>
+</figure></div>
+</section>
+<section id="safety" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Safety design</p>
+  <h2 class="section-title">Defence in depth</h2>
+  
+  <div class="mt-6"><p class="prose-p">I treated every SQL query from the model as untrusted and added several independent layers of protection, so that a single failure cannot damage the data.</p>
+                  <ol class="mt-6 grid gap-4 md:grid-cols-2"><li class="card flex gap-4 p-5"><span class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-pitch-900 font-mono text-sm font-bold text-accent">1</span><div><p class="font-semibold text-slate-900">Prompt rules</p><p class="mt-1 text-sm leading-6">The prompt tells the model to write read-only SQL, never invent names, and reply CLARIFY or UNSUPPORTED when it can&rsquo;t answer.</p></div></li><li class="card flex gap-4 p-5"><span class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-pitch-900 font-mono text-sm font-bold text-accent">2</span><div><p class="font-semibold text-slate-900">Parser-based validation</p><p class="mt-1 text-sm leading-6">sqlglot parses the query: one statement only, SELECT only, only the matches and deliveries tables, no dangerous functions.</p></div></li><li class="card flex gap-4 p-5"><span class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-pitch-900 font-mono text-sm font-bold text-accent">3</span><div><p class="font-semibold text-slate-900">Read-only connection</p><p class="mt-1 text-sm leading-6">SQLite is opened with <code>mode=ro</code>, so the file itself cannot be written.</p></div></li><li class="card flex gap-4 p-5"><span class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-pitch-900 font-mono text-sm font-bold text-accent">4</span><div><p class="font-semibold text-slate-900">SQLite authorizer</p><p class="mt-1 text-sm leading-6">A callback approves read actions and denies everything else &mdash; INSERT, DELETE, DROP, ATTACH.</p></div></li><li class="card flex gap-4 p-5"><span class="grid h-9 w-9 flex-none place-items-center rounded-xl bg-pitch-900 font-mono text-sm font-bold text-accent">5</span><div><p class="font-semibold text-slate-900">Limits</p><p class="mt-1 text-sm leading-6">A row limit is added automatically and any query running longer than five seconds is stopped.</p></div></li></ol>
+                  
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 4. The five safety layers implemented in the program." aria-label="Enlarge: The five safety layers implemented in the program.">
+    <img src="assets/img/safety-layers.png" alt="The five safety layers implemented in the program." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 4. </span>The five safety layers implemented in the program.</figcaption>
+</figure></div>
+</section></div>
+</div>
+</main>
+<div class="container-page"><div class="flex flex-col gap-4 border-t border-slate-200 py-10 sm:flex-row"><a href="index.html" class="card flex-1 transition hover:border-accent"><span class="text-xs text-slate-400">Previous</span><span class="mt-1 block font-semibold text-slate-900">&larr; Home</span></a><a href="build.html" class="card flex-1 text-right transition hover:border-accent"><span class="text-xs text-slate-400">Next</span><span class="mt-1 block font-semibold text-slate-900">Build &rarr;</span></a></div></div>
+
+<footer class="bg-pitch-950 text-slate-400">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold text-white">IPL Data-Query Chatbot</p>
+      <p class="mt-2 text-sm leading-6">A natural-language interface for IPL cricket statistics, 2008&ndash;2024.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li>Mahanandi Reddy &middot; MSc Computer Science</li>
+        <li>University of East London &middot; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-page py-5 text-xs">Built with Tailwind CSS and deployed on GitHub Pages. Results shown come from a synthetic test dataset; see the Testing page for details.</p>
+  </div>
+</footer>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pitch-950/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="relative max-h-full w-full max-w-6xl">
+    <button type="button" class="absolute -top-2 right-0 -translate-y-full rounded-lg px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10" aria-label="Close">Close &times;</button>
+    <img alt="" class="mx-auto max-h-[80vh] w-auto rounded-xl bg-white p-2">
+    <p class="mt-3 text-center text-sm text-slate-300"></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

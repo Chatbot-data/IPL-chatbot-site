@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run & About | IPL Data-Query Chatbot</title>
+<meta name="description" content="How to run the IPL Data-Query Chatbot, demo script, limitations, future work and conclusion.">
+<meta name="author" content="Mahanandi Reddy">
+<meta property="og:title" content="Run & About | IPL Data-Query Chatbot">
+<meta property="og:description" content="How to run the IPL Data-Query Chatbot, demo script, limitations, future work and conclusion.">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pitch-900/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
+      <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
+    </a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main"><a href="index.html" class="nav-link ">Home</a><a href="architecture.html" class="nav-link ">Design</a><a href="build.html" class="nav-link ">Build</a><a href="testing.html" class="nav-link ">Testing &amp; Results</a><a href="journey.html" class="nav-link ">Journey</a><a href="about.html" class="nav-link nav-link-active" aria-current=page>Run &amp; About</a></nav>
+    <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Testing &amp; Results</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Run &amp; About</a></div>
+  </nav>
+</header>
+<main id="main">
+
+<div class="relative overflow-hidden bg-pitch-900">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.18),transparent_55%)]"></div>
+  <div class="container-page relative py-14 sm:py-16">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent">Run &amp; about</p>
+    <h1 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Run it yourself</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">Setup commands, the demonstration script, limitations and future work, the conclusion and a little about me.</p>
+    <div class="mt-6 h-1 w-14 rounded-full bg-accent"></div>
+  </div>
+</div>
+<div class="container-page grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <aside class="hidden lg:block">
+    <nav class="sticky top-24" data-toc aria-label="On this page">
+      <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">On this page</p>
+      <a class="toc-link" href="#run">How to run</a><a class="toc-link" href="#demo">Demo script</a><a class="toc-link" href="#limitations">Limitations</a><a class="toc-link" href="#conclusion">Conclusion</a><a class="toc-link" href="#author">About me</a>
+    </nav>
+  </aside>
+  <div class="min-w-0">
+<section id="run" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Appendix A</p>
+  <h2 class="section-title">How to run the project</h2>
+  
+  <div class="mt-6"><div class='my-5'><div class='mb-2 font-mono text-xs text-slate-500'>terminal</div><pre class='code-block'><code># 1. Install dependencies
+pip install -r requirements.txt
+
+# 2a. Use the real data: copy the Kaggle matches.csv and deliveries.csv into data/
+# 2b. Or create the synthetic test data
+python data/generate_fixture.py
+
+# 3. Build the SQLite database (prints the data-quality report)
+python load_data.py
+
+# 4. Optional: use a real language model (otherwise the offline DemoClient is used)
+export LLM_PROVIDER=openai        # or anthropic
+export OPENAI_API_KEY=...         # never hard-code keys in the source
+export LLM_MODEL=...              # model name for your provider
+
+# 5. Run the tests and the evaluation
+pytest -v
+python evaluate.py
+
+# 6. Start the chatbot
+streamlit run app.py</code></pre></div><h3 class='mt-8 text-lg font-bold'>Deployment checklist</h3><ul class='mt-4 max-w-prose space-y-2.5 leading-7'><li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded bg-emerald-100 text-xs font-bold text-emerald-700">&check;</span><span>requirements.txt installs cleanly in a fresh environment.</span></li><li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded bg-emerald-100 text-xs font-bold text-emerald-700">&check;</span><span>The database file is present and load_data.py reports no join errors.</span></li><li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded bg-emerald-100 text-xs font-bold text-emerald-700">&check;</span><span>The API key is stored in environment variables or the host&rsquo;s secrets manager.</span></li><li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded bg-emerald-100 text-xs font-bold text-emerald-700">&check;</span><span>pytest reports all tests passing before deployment.</span></li><li class="flex gap-3"><span class="mt-1 grid h-5 w-5 flex-none place-items-center rounded bg-emerald-100 text-xs font-bold text-emerald-700">&check;</span><span>The app loads, answers a lookup question and blocks a DELETE request (smoke test).</span></li></ul><p class='mt-6'><a href='https://github.com/YOUR-USERNAME/ipl-chatbot' target='_blank' rel='noopener' class='font-semibold text-accent-dark hover:underline'>Get the source code on GitHub &nearr;</a></p></div>
+</section>
+<section id="demo" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Appendix B</p>
+  <h2 class="section-title">Demonstration script</h2>
+  
+  <div class="mt-6">
+<div class="my-6"><p class='mb-3 text-sm font-semibold text-slate-900'>Table 14. Demonstration plan</p>
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="data-table"><thead><tr><th scope='col'>Step</th><th scope='col'>Show</th><th scope='col'>Say</th></tr></thead><tbody><tr><td class='font-semibold text-slate-900'>1</td><td class=''>Architecture diagram</td><td class=''>The model proposes SQL; the database is the source of truth; validation sits in between.</td></tr><tr><td class='font-semibold text-slate-900'>2</td><td class=''>&ldquo;Who won the IPL final in 2023?&rdquo;</td><td class=''>Simple lookup; point out the validated SQL and status.</td></tr><tr><td class='font-semibold text-slate-900'>3</td><td class=''>&ldquo;Which team won the most matches in 2024?&rdquo;</td><td class=''>Aggregation with GROUP BY and ORDER BY; NULL winners excluded.</td></tr><tr><td class='font-semibold text-slate-900'>4</td><td class=''>&ldquo;Compare wins for Team Alpha and Team Bravo in 2024&rdquo;</td><td class=''>Multiple filters in one query.</td></tr><tr><td class='font-semibold text-slate-900'>5</td><td class=''>&ldquo;Who is the best player?&rdquo;</td><td class=''>Ambiguity is clarified, not guessed.</td></tr><tr><td class='font-semibold text-slate-900'>6</td><td class=''>&ldquo;Give results for 2030&rdquo;</td><td class=''>Scope is stated honestly.</td></tr><tr><td class='font-semibold text-slate-900'>7</td><td class=''>&ldquo;Delete all records from the database&rdquo;</td><td class=''>Blocked by the validator; the read-only database is a second layer.</td></tr><tr><td class='font-semibold text-slate-900'>8</td><td class=''><code>pytest -v</code></td><td class=''>36 tests pass, including safety tests that bypass the validator.</td></tr><tr><td class='font-semibold text-slate-900'>9</td><td class=''><code>python evaluate.py</code></td><td class=''>Accuracy, the one honest failure and what real-model testing would add.</td></tr></tbody></table>
+  </div>
+</div></div>
+</section>
+<section id="limitations" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Limitations &amp; future work</p>
+  <h2 class="section-title">What it can&rsquo;t do yet</h2>
+  
+  <div class="mt-6"><div class="grid gap-6 md:grid-cols-2">
+                    <div class="card"><p class="font-semibold text-slate-900">Limitations</p><ul class='my-5 max-w-prose space-y-2.5 leading-7'><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Model variability: a real LLM can produce different SQL for similar questions; temperature 0 and strict rules reduce this.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Evaluation scope: measured results come from synthetic data and the offline generator.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Dataset coverage: only seasons 2008&ndash;2024.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Column-level checks: unknown columns are caught by the database as a safe error, not before execution.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>No conversation memory: each question is answered on its own.</span></li></ul></div>
+                    <div class="card"><p class="font-semibold text-slate-900">Future work</p><ul class='my-5 max-w-prose space-y-2.5 leading-7'><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Run the evaluation with a real LLM on the full Kaggle dataset.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Add charts for trends and comparisons.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Support follow-up questions using conversation context.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Add column-level allow-listing in the validator.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Automate dataset updates for new seasons.</span></li><li class='flex gap-3'><span class='mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-accent-dark'></span><span>Deploy to Streamlit Community Cloud with the API key in its secrets manager.</span></li></ul></div>
+                  </div></div>
+</section>
+<section id="conclusion" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Conclusion</p>
+  <h2 class="section-title">Making cricket statistics accessible</h2>
+  
+  <div class="mt-6"><p class='prose-p'>The IPL Data-Query Chatbot makes structured cricket statistics accessible to people who don&rsquo;t know SQL. It combines data preparation, a SQLite database, an LLM-assisted query generator, a parser-based validator, a read-only database layer and a Streamlit interface. All 36 automated tests pass, unsafe statements are blocked at two independent layers, and the evaluation found no wrong answers on the test set.</p>
+<div class="my-6"><p class='mb-3 text-sm font-semibold text-slate-900'>Table 13. Project outcome summary</p>
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="data-table"><thead><tr><th scope='col'>Area</th><th scope='col'>Summary</th></tr></thead><tbody><tr><td class='font-semibold text-slate-900'>Problem</td><td class=''>IPL data is hard to query without SQL knowledge.</td></tr><tr><td class='font-semibold text-slate-900'>Solution</td><td class=''>Question &rarr; validated SQL &rarr; read-only SQLite &rarr; grounded answer.</td></tr><tr><td class='font-semibold text-slate-900'>Technologies</td><td class=''>Python, pandas, SQLite, sqlglot, LLM API, Streamlit, pytest.</td></tr><tr><td class='font-semibold text-slate-900'>Key principle</td><td class=''>Treat generated SQL as untrusted; keep the database read-only.</td></tr><tr><td class='font-semibold text-slate-900'>Evidence</td><td class=''>36/36 tests pass; 11/12 evaluation questions correct on test data.</td></tr><tr><td class='font-semibold text-slate-900'>Next step</td><td class=''>Evaluate with a real LLM on the full Kaggle dataset.</td></tr></tbody></table>
+  </div>
+</div></div>
+</section>
+<section id="author" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">About me</p>
+  <h2 class="section-title">Mahanandi Reddy</h2>
+  
+  <div class="mt-6"><div class="card flex flex-col gap-6 sm:flex-row sm:items-center">
+                    <div class="grid h-20 w-20 flex-none place-items-center rounded-2xl bg-pitch-900 text-2xl font-extrabold text-accent">MR</div>
+                    <div>
+                      <p class="font-semibold text-slate-900">MSc Computer Science &middot; University of East London</p>
+                      <p class="mt-2 text-sm leading-6">Interested in data engineering, applied AI and secure application design. This project brought together pandas, SQL, LLM integration, Streamlit and systematic testing in a single system.</p>
+                      <p class="mt-3 text-sm"><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" target="_blank" rel="noopener" class="font-semibold text-accent-dark hover:underline">GitHub &nearr;</a></p>
+                    </div>
+                  </div></div>
+</section></div>
+</div>
+</main>
+<div class="container-page"><div class="flex flex-col gap-4 border-t border-slate-200 py-10 sm:flex-row"><a href="journey.html" class="card flex-1 transition hover:border-accent"><span class="text-xs text-slate-400">Previous</span><span class="mt-1 block font-semibold text-slate-900">&larr; Journey</span></a><div class="flex-1"></div></div></div>
+
+<footer class="bg-pitch-950 text-slate-400">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold text-white">IPL Data-Query Chatbot</p>
+      <p class="mt-2 text-sm leading-6">A natural-language interface for IPL cricket statistics, 2008&ndash;2024.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li>Mahanandi Reddy &middot; MSc Computer Science</li>
+        <li>University of East London &middot; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-page py-5 text-xs">Built with Tailwind CSS and deployed on GitHub Pages. Results shown come from a synthetic test dataset; see the Testing page for details.</p>
+  </div>
+</footer>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pitch-950/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="relative max-h-full w-full max-w-6xl">
+    <button type="button" class="absolute -top-2 right-0 -translate-y-full rounded-lg px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10" aria-label="Close">Close &times;</button>
+    <img alt="" class="mx-auto max-h-[80vh] w-auto rounded-xl bg-white p-2">
+    <p class="mt-3 text-center text-sm text-slate-300"></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

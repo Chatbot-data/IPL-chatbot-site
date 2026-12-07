@@ -1,0 +1,14 @@
+{
+  "name": "ipl-chatbot-site",
+  "version": "1.0.0",
+  "description": "Personal project website for the IPL Data-Query Chatbot (Tailwind CSS)",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build | IPL Data-Query Chatbot</title>
+<meta name="description" content="Technology stack, code structure, modules, data preparation and screenshots of the IPL Data-Query Chatbot.">
+<meta name="author" content="Mahanandi Reddy">
+<meta property="og:title" content="Build | IPL Data-Query Chatbot">
+<meta property="og:description" content="Technology stack, code structure, modules, data preparation and screenshots of the IPL Data-Query Chatbot.">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pitch-900/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
+      <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
+    </a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main"><a href="index.html" class="nav-link ">Home</a><a href="architecture.html" class="nav-link ">Design</a><a href="build.html" class="nav-link nav-link-active" aria-current=page>Build</a><a href="testing.html" class="nav-link ">Testing &amp; Results</a><a href="journey.html" class="nav-link ">Journey</a><a href="about.html" class="nav-link ">Run &amp; About</a></nav>
+    <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Testing &amp; Results</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
+  </nav>
+</header>
+<main id="main">
+
+<div class="relative overflow-hidden bg-pitch-900">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.18),transparent_55%)]"></div>
+  <div class="container-page relative py-14 sm:py-16">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent">How I built the program</p>
+    <h1 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">From CSV files to a working chatbot</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">The tools, the project structure, each module with a code extract, the data-quality checks and the running Streamlit application.</p>
+    <div class="mt-6 h-1 w-14 rounded-full bg-accent"></div>
+  </div>
+</div>
+<div class="container-page grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <aside class="hidden lg:block">
+    <nav class="sticky top-24" data-toc aria-label="On this page">
+      <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">On this page</p>
+      <a class="toc-link" href="#stack">Tech stack</a><a class="toc-link" href="#structure">Structure</a><a class="toc-link" href="#modules">Modules</a><a class="toc-link" href="#data">Data preparation</a><a class="toc-link" href="#app">Running app</a>
+    </nav>
+  </aside>
+  <div class="min-w-0">
+<section id="stack" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Technology stack</p>
+  <h2 class="section-title">Tools I used</h2>
+  
+  <div class="mt-6"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><div class="card p-5"><p class="font-semibold text-slate-900">Python 3</p><p class="mt-1 text-sm leading-6">Application logic and integration</p></div><div class="card p-5"><p class="font-semibold text-slate-900">pandas</p><p class="mt-1 text-sm leading-6">Loading, cleaning and checking the CSV data</p></div><div class="card p-5"><p class="font-semibold text-slate-900">SQLite</p><p class="mt-1 text-sm leading-6">Relational storage and deterministic query execution</p></div><div class="card p-5"><p class="font-semibold text-slate-900">sqlglot</p><p class="mt-1 text-sm leading-6">SQL parsing for the validator (stronger than keyword matching)</p></div><div class="card p-5"><p class="font-semibold text-slate-900">OpenAI / Anthropic API</p><p class="mt-1 text-sm leading-6">Optional language model for SQL generation</p></div><div class="card p-5"><p class="font-semibold text-slate-900">Streamlit</p><p class="mt-1 text-sm leading-6">Web chat interface</p></div><div class="card p-5"><p class="font-semibold text-slate-900">pytest</p><p class="mt-1 text-sm leading-6">Automated unit, integration and safety tests</p></div></div></div>
+</section>
+<section id="structure" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Project structure</p>
+  <h2 class="section-title">How the code is organised</h2>
+  <p class='lead'>Nine Python modules plus tests &mdash; 651 lines in total.</p>
+  <div class="mt-6"><div class='my-5'><pre class='code-block'><code>ipl_chatbot/
+├── app.py              Streamlit chat interface
+├── chatbot.py          End-to-end pipeline (question -&gt; answer)
+├── config.py           Paths, dataset scope, safety limits, LLM settings
+├── database.py         Read-only SQLite connection, authorizer, timeout
+├── evaluate.py         Fixed evaluation set with accuracy and timing
+├── formatter.py        Grounded answer wording
+├── llm.py              Prompt template, LLM clients, SQL extraction
+├── load_data.py        CSV -&gt; SQLite with data-quality report
+├── validator.py        Parser-based SQL validation
+├── requirements.txt
+├── pytest.ini
+├── data/
+│   ├── generate_fixture.py   Synthetic test dataset (Kaggle column layout)
+│   ├── matches.csv
+│   └── deliveries.csv
+└── tests/
+    ├── conftest.py           Test database and independent &quot;oracle&quot; queries
+    ├── test_validator.py     17 validator tests
+    ├── test_database.py      6 database-safety tests
+    └── test_pipeline.py      TC01–TC10 plus failure and injection tests</code></pre></div></div>
+</section>
+<section id="modules" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Module by module</p>
+  <h2 class="section-title">How I built each file</h2>
+  <p class='lead'>Each file has one job. Below is what each does and a short extract showing the main idea.</p>
+  <div class="mt-6">
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">config.py</span><h3 class="text-lg font-bold">Project settings</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">All settings live in one place: the database path, the seasons covered (2008&ndash;2024), the safety limits and the language-model settings. The API key is never written in code; it is read from an environment variable, which keeps it out of the source and out of screenshots.</p>
+  <div class='my-5'><pre class='code-block'><code>FIRST_SEASON = 2008
+LAST_SEASON = 2024
+MAX_ROWS = 200            # rows returned per query
+QUERY_TIMEOUT_SEC = 5     # stop long-running queries
+ALLOWED_TABLES = {&quot;matches&quot;, &quot;deliveries&quot;}
+LLM_PROVIDER = os.getenv(&quot;LLM_PROVIDER&quot;, &quot;demo&quot;)</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">load_data.py</span><h3 class="text-lg font-bold">Preparing the data</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">Reads matches.csv and deliveries.csv with pandas, trims team and venue names, converts runs and wickets to numbers and fixes season values such as &lsquo;2007/08&rsquo;. A quality report counts missing values, duplicates and deliveries without a parent match before the tables are written to SQLite and indexed.</p>
+  <div class='my-5'><pre class='code-block'><code>orphans = ~deliveries[&quot;match_id&quot;].isin(matches[&quot;id&quot;])
+report.append(f&quot;[join] deliveries without a parent match: {int(orphans.sum())}&quot;)
+with sqlite3.connect(db_path) as con:
+    matches.to_sql(&quot;matches&quot;, con, if_exists=&quot;replace&quot;, index=False)
+    deliveries.to_sql(&quot;deliveries&quot;, con, if_exists=&quot;replace&quot;, index=False)</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">database.py</span><h3 class="text-lg font-bold">A read-only database</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">SQLite is opened in read-only mode with an authorizer &mdash; a function SQLite calls before every action. It allows reading and refuses everything else. A timer stops any query over five seconds, and a row limit caps results. This file also builds the schema description given to the model.</p>
+  <div class='my-5'><pre class='code-block'><code>def _authorizer(action, arg1, arg2, db_name, trigger):
+    if action in _READ_ACTIONS:
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY   # INSERT, UPDATE, DELETE, DROP ...
+
+con = sqlite3.connect(f&quot;file:{db_path}?mode=ro&quot;, uri=True)
+con.set_authorizer(_authorizer)</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">validator.py</span><h3 class="text-lg font-bold">Checking the generated SQL</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">My first version searched for words like DELETE or DROP, but testing showed it was easy to bypass &mdash; for example by hiding a second statement after a comment. I switched to sqlglot to parse SQL as a structure. The validator accepts one statement, SELECT only, only the two allowed tables, and adds a row limit if missing.</p>
+  <div class='my-5'><pre class='code-block'><code>statements = sqlglot.parse(sql, read=&quot;sqlite&quot;)
+if len(statements) != 1:
+    return ValidationResult(False, reason=&quot;Only one statement is allowed&quot;)
+if not isinstance(tree, (exp.Select, exp.Union)):
+    return ValidationResult(False, reason=&quot;Only SELECT queries are allowed&quot;)
+for t in tree.find_all(exp.Table):
+    if t.name.lower() not in ALLOWED_TABLES:
+        return ValidationResult(False, reason=f&quot;Table not allowed: {t.name}&quot;)</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">llm.py</span><h3 class="text-lg font-bold">Talking to the language model</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">The prompt gives the model the real table and column names, notes about the data (for example, <em>winner</em> is empty for no-result matches) and strict rules. The model replies CLARIFY for unclear questions and UNSUPPORTED when the data cannot answer. A helper strips code fences, and an offline DemoClient lets the app run without an API key.</p>
+  <div class='my-5'><pre class='code-block'><code>2. Use only the tables and columns listed above. Never invent names.
+3. Read-only: never write INSERT, UPDATE, DELETE, DROP, ALTER, PRAGMA or ATTACH.
+4. If the question cannot be answered from this schema, output: UNSUPPORTED
+5. If the question is ambiguous (e.g. &quot;best player&quot;), output: CLARIFY</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">formatter.py</span><h3 class="text-lg font-bold">Writing the answer</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">Every reply is built directly from the rows returned, never from the model&rsquo;s memory. If there are no rows, it says so clearly instead of guessing.</p>
+  <div class='my-5'><pre class='code-block'><code>if not rows:
+    return &quot;No matching records were found in the available dataset.&quot;
+if len(rows) == 1 and len(columns) == 1:
+    return f&quot;**{rows[0][0]}**&quot;</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">chatbot.py</span><h3 class="text-lg font-bold">Connecting everything</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">Runs the whole process in order: check the season is in range, ask the model for SQL, validate it, run it on the read-only database and format the answer. Every result carries a status (answered, empty, clarify, unsupported, rejected or error) and its timing, and every request is logged.</p>
+  <div class='my-5'><pre class='code-block'><code>raw = generate_sql(question, schema_description(db_path), client)
+check = validate_sql(raw)
+if not check.ok:
+    return done(status=&quot;rejected&quot;, sql=raw,
+                message=f&quot;That request was blocked by the safety check ({check.reason}).&quot;)
+cols, rows = run_query(check.sql, db_path)</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">app.py</span><h3 class="text-lg font-bold">The chat interface</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">Built with Streamlit for a working chat page with little code. It shows the dataset&rsquo;s seasons, example questions in the sidebar and a question box. Each answer shows the reply, a table for multiple rows, the SQL that ran and the status, with a switch to show or hide the SQL.</p>
+  <div class='my-5'><pre class='code-block'><code>if q := st.chat_input(&quot;Ask an IPL question...&quot;):
+    with st.spinner(&quot;Querying the IPL database...&quot;):
+        st.session_state.history.append(answer(q))
+    st.rerun()</code></pre></div>
+</article>
+<article class="card mt-6">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-sm font-semibold text-accent-dark">generate_fixture.py</span><h3 class="text-lg font-bold">Test data</h3></div>
+  <p class="mt-3 text-sm leading-7 sm:text-base">Creates a small dataset with exactly the same columns as the Kaggle files but fictional teams and players, so every test has a known answer. It deliberately includes a no-result match to check that a missing winner is handled correctly.</p>
+  <div class='my-5'><pre class='code-block'><code>TEAMS = [&quot;Team Alpha&quot;, &quot;Team Bravo&quot;, &quot;Team Charlie&quot;, &quot;Team Delta&quot;]
+if n == 6 and season == 2024:     # one no-result match (edge case)
+    winner, result, margin = &quot;&quot;, &quot;no result&quot;, &quot;&quot;</code></pre></div>
+</article></div>
+</section>
+<section id="data" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">Data preparation</p>
+  <h2 class="section-title">Quality checks before loading</h2>
+  <p class='lead'>Before anything is loaded, load_data.py cleans text labels, converts numeric columns, fixes season values and prints a quality report.</p>
+  <div class="mt-6">
+<div class="my-6"><p class='mb-3 text-sm font-semibold text-slate-900'>Table 4. Data-quality checks</p>
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="data-table"><thead><tr><th scope='col'>Check</th><th scope='col'>How it is done</th><th scope='col'>Result on test data</th></tr></thead><tbody><tr><td class='font-semibold text-slate-900'>Missing values</td><td class=''>Count of empty values per column</td><td class=''>winner = 1, result_margin = 1 (the no-result match, expected)</td></tr><tr><td class='font-semibold text-slate-900'>Duplicates</td><td class=''>Exact duplicate rows</td><td class=''>0 in both tables</td></tr><tr><td class='font-semibold text-slate-900'>Join integrity</td><td class=''>Deliveries without a parent match</td><td class=''>0</td></tr><tr><td class='font-semibold text-slate-900'>Numeric types</td><td class=''><code>pd.to_numeric</code> on runs, wickets, season</td><td class=''>All converted</td></tr><tr><td class='font-semibold text-slate-900'>Scope</td><td class=''>Minimum and maximum season</td><td class=''>2023&ndash;2024 (test data)</td></tr></tbody></table>
+  </div>
+</div>
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 5. Real output of the data generation and loading scripts." aria-label="Enlarge: Real output of the data generation and loading scripts.">
+    <img src="assets/img/data-loading-output.png" alt="Real output of the data generation and loading scripts." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 5. </span>Real output of the data generation and loading scripts.</figcaption>
+</figure></div>
+</section>
+<section id="app" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
+  <p class="eyebrow">The running application</p>
+  <h2 class="section-title">Screens from the Streamlit app</h2>
+  <p class='lead'>Captured by running <code>streamlit run app.py</code> on the test dataset and asking different kinds of question.</p>
+  <div class="mt-6">
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 6. Start screen: the dataset scope is shown, with example questions in the sidebar." aria-label="Enlarge: Start screen: the dataset scope is shown, with example questions in the sidebar.">
+    <img src="assets/img/app-start-screen.png" alt="Start screen: the dataset scope is shown, with example questions in the sidebar." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 6. </span>Start screen: the dataset scope is shown, with example questions in the sidebar.</figcaption>
+</figure>
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 7. Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time." aria-label="Enlarge: Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time.">
+    <img src="assets/img/app-answers.png" alt="Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 7. </span>Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time.</figcaption>
+</figure>
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 8. Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request." aria-label="Enlarge: Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request.">
+    <img src="assets/img/app-controlled-responses.png" alt="Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 8. </span>Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request.</figcaption>
+</figure></div>
+</section></div>
+</div>
+</main>
+<div class="container-page"><div class="flex flex-col gap-4 border-t border-slate-200 py-10 sm:flex-row"><a href="architecture.html" class="card flex-1 transition hover:border-accent"><span class="text-xs text-slate-400">Previous</span><span class="mt-1 block font-semibold text-slate-900">&larr; Design</span></a><a href="testing.html" class="card flex-1 text-right transition hover:border-accent"><span class="text-xs text-slate-400">Next</span><span class="mt-1 block font-semibold text-slate-900">Testing &amp; Results &rarr;</span></a></div></div>
+
+<footer class="bg-pitch-950 text-slate-400">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold text-white">IPL Data-Query Chatbot</p>
+      <p class="mt-2 text-sm leading-6">A natural-language interface for IPL cricket statistics, 2008&ndash;2024.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li>Mahanandi Reddy &middot; MSc Computer Science</li>
+        <li>University of East London &middot; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-page py-5 text-xs">Built with Tailwind CSS and deployed on GitHub Pages. Results shown come from a synthetic test dataset; see the Testing page for details.</p>
+  </div>
+</footer>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pitch-950/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="relative max-h-full w-full max-w-6xl">
+    <button type="button" class="absolute -top-2 right-0 -translate-y-full rounded-lg px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10" aria-label="Close">Close &times;</button>
+    <img alt="" class="mx-auto max-h-[80vh] w-auto rounded-xl bg-white p-2">
+    <p class="mt-3 text-center text-sm text-slate-300"></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

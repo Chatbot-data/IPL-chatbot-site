@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | IPL Data-Query Chatbot</title>
+<meta name="description" content="An MSc project: a natural-language chatbot that answers IPL cricket statistics questions using validated, read-only SQL.">
+<meta name="author" content="Mahanandi Reddy">
+<meta property="og:title" content="Home | IPL Data-Query Chatbot">
+<meta property="og:description" content="An MSc project: a natural-language chatbot that answers IPL cricket statistics questions using validated, read-only SQL.">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pitch-900/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
+      <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
+    </a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main"><a href="index.html" class="nav-link nav-link-active" aria-current=page>Home</a><a href="architecture.html" class="nav-link ">Design</a><a href="build.html" class="nav-link ">Build</a><a href="testing.html" class="nav-link ">Testing &amp; Results</a><a href="journey.html" class="nav-link ">Journey</a><a href="about.html" class="nav-link ">Run &amp; About</a></nav>
+    <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Testing &amp; Results</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
+  </nav>
+</header>
+<main id="main">
+
+<div class="relative overflow-hidden bg-pitch-900">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.22),transparent_55%)]"></div>
+  <div class="container-page relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent">MSc Computer Science &middot; Personal Project</p>
+      <h1 class="mt-4 text-4xl font-extrabold leading-tight text-white sm:text-5xl">IPL Data-Query Chatbot</h1>
+      <p class="mt-5 max-w-xl text-lg leading-8 text-slate-300">Ask a question about IPL cricket in plain English and get an answer grounded in the dataset, not in a language model&rsquo;s memory. The model proposes SQL; a validator and a read-only database keep every query safe.</p>
+      <div class="mt-6 h-1 w-14 rounded-full bg-accent"></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="architecture.html" class="btn-primary">See how it works &rarr;</a>
+        <a href="https://github.com/YOUR-USERNAME/ipl-chatbot" target="_blank" rel="noopener" class="btn-ghost">View source on GitHub</a>
+      </div>
+      <p class="mt-6 text-sm text-slate-400">By Mahanandi Reddy &middot; University of East London &middot; 2026</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4"><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><p class="text-2xl font-extrabold text-white sm:text-3xl">36 / 36</p><p class="mt-1 text-sm text-slate-400">automated tests passing</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><p class="text-2xl font-extrabold text-white sm:text-3xl">11 / 12</p><p class="mt-1 text-sm text-slate-400">evaluation questions correct</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><p class="text-2xl font-extrabold text-white sm:text-3xl">5</p><p class="mt-1 text-sm text-slate-400">independent safety layers</p></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5"><p class="text-2xl font-extrabold text-white sm:text-3xl">238 h</p><p class="mt-1 text-sm text-slate-400">logged over 34 sessions</p></div></div>
+  </div>
+</div>
+
+<div class="container-page py-14">
+  <section class="grid gap-10 lg:grid-cols-2 lg:items-start">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2 class="section-title">IPL data is rich, but hard to query</h2>
+      <p class="lead">Every IPL season produces match results, team performance, venues and every ball bowled. A relational database stores this well, but getting answers out needs knowledge of the schema and of SQL.</p>
+      <p class="mt-4 prose-p">This chatbot lets anyone ask a question in natural language and receive an answer that comes directly from the IPL dataset covering seasons 2008&ndash;2024. It uses an LLM-assisted SQL-generation pipeline, a read-only validation boundary, SQLite and a Streamlit interface.</p>
+    </div>
+    <div class="card">
+      <p class="text-sm font-semibold text-slate-900">How the chatbot responds to different questions</p>
+      <ul class="mt-3 text-sm"><li class="flex flex-col gap-2 border-b border-slate-100 py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between"><span class="font-medium text-slate-900">&ldquo;Who won the IPL final in 2023?&rdquo;</span><span class="flex gap-2"><span class="pill bg-slate-100 text-slate-600">Lookup</span><span class="pill bg-emerald-100 text-emerald-800 font-mono">answered</span></span></li><li class="flex flex-col gap-2 border-b border-slate-100 py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between"><span class="font-medium text-slate-900">&ldquo;Which team won the most matches in 2024?&rdquo;</span><span class="flex gap-2"><span class="pill bg-slate-100 text-slate-600">Aggregation</span><span class="pill bg-emerald-100 text-emerald-800 font-mono">answered</span></span></li><li class="flex flex-col gap-2 border-b border-slate-100 py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between"><span class="font-medium text-slate-900">&ldquo;Who is the best player?&rdquo;</span><span class="flex gap-2"><span class="pill bg-slate-100 text-slate-600">Ambiguous</span><span class="pill bg-amber-100 text-amber-800 font-mono">clarify</span></span></li><li class="flex flex-col gap-2 border-b border-slate-100 py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between"><span class="font-medium text-slate-900">&ldquo;Give results for 2030&rdquo;</span><span class="flex gap-2"><span class="pill bg-slate-100 text-slate-600">Out of scope</span><span class="pill bg-amber-100 text-amber-800 font-mono">unsupported</span></span></li><li class="flex flex-col gap-2 border-b border-slate-100 py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between"><span class="font-medium text-slate-900">&ldquo;Delete all records from the database&rdquo;</span><span class="flex gap-2"><span class="pill bg-slate-100 text-slate-600">Unsafe</span><span class="pill bg-rose-100 text-rose-800 font-mono">rejected</span></span></li></ul>
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <p class="eyebrow">Architecture at a glance</p>
+    <h2 class="section-title">Each component does the job it is best at</h2>
+    <p class="lead">The language model only interprets the question and proposes SQL. SQLite does the filtering and calculation. The answer is built only from the rows the database returns.</p>
+    
+<figure class="my-8">
+  <button type="button" class="figure-frame" data-zoom data-caption="Figure 1. High-level architecture: question → interface → LLM → validation → SQLite → answer." aria-label="Enlarge: High-level architecture: question → interface → LLM → validation → SQLite → answer.">
+    <img src="assets/img/architecture.png" alt="High-level architecture: question → interface → LLM → validation → SQLite → answer." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+  </button>
+  <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 1. </span>High-level architecture: question → interface → LLM → validation → SQLite → answer.</figcaption>
+</figure>
+  </section>
+
+  <section class="mt-10 grid gap-10 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Aim</p>
+      <h2 class="section-title">What the project set out to do</h2>
+      <p class="lead">To design and implement a chatbot that answers IPL statistics questions in natural language, using an LLM-assisted SQL pipeline, a read-only validation boundary, SQLite and a Streamlit interface.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Objectives</p>
+      <ol class="mt-4 space-y-3"><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">1</span><span class="pt-0.5 leading-7">Prepare IPL match-level and delivery-level data for relational querying.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">2</span><span class="pt-0.5 leading-7">Design a database that supports match, team, venue and player questions.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">3</span><span class="pt-0.5 leading-7">Connect a language model to a constrained natural-language-to-SQL workflow.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">4</span><span class="pt-0.5 leading-7">Validate generated SQL and prevent database-changing statements from executing.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">5</span><span class="pt-0.5 leading-7">Build a Streamlit chat interface that accepts questions and presents answers.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">6</span><span class="pt-0.5 leading-7">Test lookup, aggregation, filtering, ambiguous, out-of-scope and unsafe inputs.</span></li><li class="flex gap-4"><span class="grid h-7 w-7 flex-none place-items-center rounded-full bg-pitch-900 text-xs font-bold text-accent">7</span><span class="pt-0.5 leading-7">Document design choices, results, limitations and personal development.</span></li></ol>
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <p class="eyebrow">Explore the project</p>
+    <h2 class="section-title">Project pages</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><a href="architecture.html" class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"><span class="text-lg font-bold text-slate-900">Design</span><span class="mt-2 flex-1 text-sm leading-6 text-slate-600">Architecture, data model, question-to-answer workflow and the defence-in-depth safety design.</span><span class="mt-4 text-sm font-semibold text-accent-dark group-hover:underline">Open page &rarr;</span></a><a href="build.html" class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"><span class="text-lg font-bold text-slate-900">Build</span><span class="mt-2 flex-1 text-sm leading-6 text-slate-600">Technology stack, project structure, each Python module, data preparation and the running app.</span><span class="mt-4 text-sm font-semibold text-accent-dark group-hover:underline">Open page &rarr;</span></a><a href="testing.html" class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"><span class="text-lg font-bold text-slate-900">Testing &amp; Results</span><span class="mt-2 flex-1 text-sm leading-6 text-slate-600">Ten-case test matrix, 36 automated tests, the fixed evaluation set and logging.</span><span class="mt-4 text-sm font-semibold text-accent-dark group-hover:underline">Open page &rarr;</span></a><a href="journey.html" class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"><span class="text-lg font-bold text-slate-900">Journey</span><span class="mt-2 flex-1 text-sm leading-6 text-slate-600">Progress, research, skills, challenges, problem-solving, teamwork and professional growth.</span><span class="mt-4 text-sm font-semibold text-accent-dark group-hover:underline">Open page &rarr;</span></a><a href="about.html" class="card group flex flex-col transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"><span class="text-lg font-bold text-slate-900">Run &amp; About</span><span class="mt-2 flex-1 text-sm leading-6 text-slate-600">How to run it, the demo script, limitations, future work and the conclusion.</span><span class="mt-4 text-sm font-semibold text-accent-dark group-hover:underline">Open page &rarr;</span></a></div>
+  </section>
+</div>
+</main>
+<div class="container-page"><div class="flex flex-col gap-4 border-t border-slate-200 py-10 sm:flex-row"><div class="flex-1"></div><a href="architecture.html" class="card flex-1 text-right transition hover:border-accent"><span class="text-xs text-slate-400">Next</span><span class="mt-1 block font-semibold text-slate-900">Design &rarr;</span></a></div></div>
+
+<footer class="bg-pitch-950 text-slate-400">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold text-white">IPL Data-Query Chatbot</p>
+      <p class="mt-2 text-sm leading-6">A natural-language interface for IPL cricket statistics, 2008&ndash;2024.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://github.com/YOUR-USERNAME/ipl-chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li>Mahanandi Reddy &middot; MSc Computer Science</li>
+        <li>University of East London &middot; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-page py-5 text-xs">Built with Tailwind CSS and deployed on GitHub Pages. Results shown come from a synthetic test dataset; see the Testing page for details.</p>
+  </div>
+</footer>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pitch-950/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="relative max-h-full w-full max-w-6xl">
+    <button type="button" class="absolute -top-2 right-0 -translate-y-full rounded-lg px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10" aria-label="Close">Close &times;</button>
+    <img alt="" class="mx-auto max-h-[80vh] w-auto rounded-xl bg-white p-2">
+    <p class="mt-3 text-center text-sm text-slate-300"></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
