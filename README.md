@@ -80,6 +80,7 @@ export LLM_MODEL=...                 # model name for your provider
 | `input.css` → `output.css` | Tailwind source and compiled CSS (`npm install`, then `npm run build`) |
 | `main.js` | Menu, figure viewer, "On this page" highlight |
 | `demo.js`, `web_bridge.py` | Live Demo: loads Pyodide and runs the project's `.py` files |
+| `ipl.db.gz` | Ready-built database for the Live Demo's fast start (made by `load_data.py`) |
 | `code.js` | Code page viewer |
 | `fig-*.png` | Figures from the report |
 

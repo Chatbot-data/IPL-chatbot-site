@@ -28,6 +28,26 @@ def _capture(fn):
     return buf.getvalue()
 
 
+def unpack_database():
+    """Start-up shortcut: unzip the ipl.db that load_data.py built from the real data.
+
+    Building it in the browser needs pandas and takes a while, so the page starts with the
+    ready-made copy; 'Rebuild from the real data' runs load_data.py itself.
+    """
+    import gzip
+    import shutil
+    with gzip.open(os.path.join(PROJECT, "ipl.db.gz"), "rb") as src, open(os.path.join(PROJECT, "ipl.db"), "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    import sqlite3
+    con = sqlite3.connect(os.path.join(PROJECT, "ipl.db"))
+    m, d = (con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("matches", "deliveries"))
+    s1, s2 = con.execute("SELECT MIN(season), MAX(season) FROM matches").fetchone()
+    con.close()
+    return ("$ ipl.db ready (built by python load_data.py from matches.csv and deliveries.csv.gz)\n"
+            f"[matches] rows={m}\n[deliveries] rows={d}\n[scope] seasons loaded: {s1}-{s2}\n"
+            "Press 'Rebuild from the real data' to run load_data.py here and see the full data-quality report.")
+
+
 def run_script(path, shown_command, args=None):
     """Run a project script exactly like `python <path> [args]` and return its output."""
     def go():

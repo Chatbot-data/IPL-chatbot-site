@@ -15,7 +15,18 @@ const FILES = [
   "generate_fixture.py", "matches.csv", "conftest.py", "test_validator.py",
   "test_database.py", "test_pipeline.py", "test_real_data.py",
 ];
-const BINARY_FILES = ["deliveries.csv.gz"];
+const BINARY_FILES = ["deliveries.csv.gz", "ipl.db.gz"];
+let heavyLoaded = false;
+
+// pandas and pytest are only needed to rebuild the database or run the tests,
+// so they are installed the first time one of those buttons is pressed.
+async function ensureHeavy(outId) {
+  if (heavyLoaded) return;
+  if (outId) out(outId, "Installing pandas and pytest in this tab (first time only, about 10-20 seconds)...");
+  await new Promise((r) => setTimeout(r, 30));
+  await py.loadPackage(["pandas", "pytest"]);
+  heavyLoaded = true;
+}
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -76,10 +87,10 @@ async function boot() {
     setStage("python", "done", `Python ${py.runPython("import sys; sys.version.split()[0]")} (WebAssembly)`);
 
     setStage("packages", "run");
-    await py.loadPackage(["micropip", "pandas", "pytest"]);
+    await py.loadPackage(["micropip"]);
     const micropip = py.pyimport("micropip");
     try { await micropip.install(SQLGLOT); } catch { await micropip.install("sqlglot"); }
-    setStage("packages", "done", "pandas, pytest, sqlglot, sqlite3");
+    setStage("packages", "done", "sqlglot and sqlite3 (pandas and pytest load later, only if needed)");
 
     setStage("files", "run");
     for (const f of FILES) {
@@ -99,9 +110,8 @@ async function boot() {
     await py.runPythonAsync(await (await fetch("web_bridge.py", { cache: "no-cache" })).text());
 
     setStage("setup", "run");
-    await new Promise((r) => setTimeout(r, 30));
-    out("out-load", py.globals.get("run_script")("load_data.py", "python load_data.py"));
-    setStage("setup", "done", "1,095 matches and 260,920 deliveries loaded into ipl.db");
+    out("out-load", py.globals.get("unpack_database")());
+    setStage("setup", "done", "1,095 matches and 260,920 deliveries ready");
     setReady(true);
   } catch (e) {
     console.error(e);
@@ -171,17 +181,20 @@ function wire() {
 
   const call = (fn, ...args) => py.globals.get(fn)(...args);
   $("#btn-generate").addEventListener("click", () => withBusy(async () => {
+    await ensureHeavy("out-load");
     out("out-load", call("run_script", "generate_fixture.py", "python generate_fixture.py") +
         "\n" + call("run_script", "load_data.py", "python load_data.py --fixture", ["--fixture"]));
     $("#data-badge").textContent = "Using: synthetic test data";
   }));
   $("#btn-load").addEventListener("click", () => withBusy(async () => {
+    await ensureHeavy("out-load");
     out("out-load", "Loading 260,920 deliveries...");
     await new Promise((r) => setTimeout(r, 30));
     out("out-load", call("run_script", "load_data.py", "python load_data.py"));
     $("#data-badge").textContent = "Using: real IPL data 2008–2024";
   }));
   $("#btn-upload").addEventListener("click", () => withBusy(async () => {
+    await ensureHeavy("out-load");
     const m = $("#file-matches").files[0], d = $("#file-deliveries").files[0];
     if (!m || !d) { out("out-load", "Choose both matches.csv and deliveries.csv first."); return; }
     out("out-load", "Reading your files...");
@@ -192,6 +205,7 @@ function wire() {
     $("#data-badge").textContent = "Using: your uploaded files";
   }));
   $("#btn-tests").addEventListener("click", () => withBusy(async () => {
+    await ensureHeavy("out-tests");
     out("out-tests", "Running 51 tests (about 20–40 seconds: one test file loads the full real dataset)...");
     await new Promise((r) => setTimeout(r, 30));
     out("out-tests", call("run_tests"));
@@ -202,6 +216,7 @@ function wire() {
     out("out-eval", call("run_script", "evaluate.py", "python evaluate.py"));
   }));
   $("#btn-eval-fixture").addEventListener("click", () => withBusy(async () => {
+    await ensureHeavy("out-eval");
     out("out-eval", call("run_script", "evaluate.py", "python evaluate.py --fixture", ["--fixture"]));
   }));
   $("#btn-log").addEventListener("click", () => withBusy(async () => {
