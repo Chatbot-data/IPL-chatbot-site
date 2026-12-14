@@ -1,53 +1,89 @@
-# IPL Data-Query Chatbot: Project Website
+# IPL Data-Query Chatbot
 
-Personal project website for my MSc Computer Science project, the **IPL Data-Query Chatbot**. It's a natural-language interface that answers IPL cricket statistics questions using validated, read-only SQL.
+MSc Computer Science project by **Mahanandi Reddy** (University of East London, 2026).
 
-Built with **Tailwind CSS** and deployed on **GitHub Pages**.
+A chatbot that answers **any question about IPL cricket 2008–2024** in plain English, using the real ball-by-ball data (1,095 matches, 260,920 deliveries). A question engine turns the question into one SQL query, a parser-based validator checks it, and a read-only SQLite database answers it. Every answer comes from the data, not from a model's memory.
 
-**Live site:** https://chatbot-data.github.io/IPL-chatbot-site/
+Two question engines, same safety layers:
+- **Built-in engine** (`nlq.py`, default, no API key): understands players (including nicknames like Virat, MSD, SKY and small typos), teams and their old names, grounds, seasons, and about 30 statistics: runs, wickets, sixes, strike rate, economy, averages, centuries, fastest fifties and centuries, best figures, catches, stumpings, titles, head to head, toss, run chases and more. It asks which player you mean when a name is ambiguous, and explains what it can't answer.
+- **A real language model** (OpenAI or Anthropic) when an API key is set, for wording the built-in engine doesn't cover.
 
-## Pages
+This repository contains **both** parts of the project:
 
-| Page | File | Content |
+| Part | Where | What it is |
 |---|---|---|
-| Home | `index.html` | Overview, problem, aim, objectives, key results, architecture |
-| Design | `architecture.html` | Components, data model, workflow, defence-in-depth safety |
-| Build | `build.html` | Tech stack, project structure, each module, data prep, app screenshots |
-| Testing & Results | `testing.html` | Test matrix TC01–TC10, 36 automated tests, evaluation, logging |
-| Journey | `journey.html` | Progress, research, skills, challenges, problem-solving, teamwork, growth |
-| Run & About | `about.html` | How to run, demo script, limitations, future work, conclusion |
+| The chatbot program | [`ipl_chatbot/`](ipl_chatbot/) | 9 Python modules, the test data generator, 36 automated tests and the evaluation script |
+| The project website | the HTML files in the root | 8 pages built with Tailwind CSS, published with GitHub Pages |
 
-## Project structure
+**Live website:** https://chatbot-data.github.io/IPL-chatbot-site/
+**Live demo (runs the real code in your browser):** https://chatbot-data.github.io/IPL-chatbot-site/demo.html
 
-All files sit in the repository root so the site can be uploaded through the GitHub website in one step.
+## What you can do on the website
+
+| Page | What you can do |
+|---|---|
+| **Live Demo** (`demo.html`) | Ask any IPL question, run all 51 tests (`pytest -v`), run the evaluations, try the safety layers with your own SQL, switch to the test data and read the log. It runs the actual files in `ipl_chatbot/` on the real data with Pyodide (Python in the browser), so there is nothing to install. Visitors with an OpenAI or Anthropic key can also switch the engine to a real language model. |
+| **Code** (`code.html`) | Read every source file in full, or download the whole project as `ipl_chatbot.zip`. |
+| Home, Design, Build, Testing & Results, Journey, Run & About | The project report: architecture, each module, test evidence, evaluation and reflection. |
+
+## Run the chatbot on your computer
+
+Needs Python 3.10 or newer.
+
+```bash
+git clone https://github.com/Chatbot-data/IPL-chatbot-site.git
+cd IPL-chatbot-site/ipl_chatbot
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python load_data.py                  # build ipl.db from the real data and print the quality report
+pytest -v                            # 51 tests
+python evaluate.py                   # 30 questions on the real data, checked against oracle SQL
+python evaluate.py --fixture         # the report's 12 questions on the synthetic test data
+streamlit run app.py                 # chat interface at http://localhost:8501
+```
+
+To use a real language model instead of the built-in engine:
+
+```bash
+export LLM_PROVIDER=openai           # or anthropic
+export OPENAI_API_KEY=...            # or ANTHROPIC_API_KEY; never put keys in the code
+export LLM_MODEL=...                 # model name for your provider
+```
+
+## Repository structure
 
 ```
-index.html, architecture.html, build.html, testing.html, journey.html, about.html   Pages
-input.css            Tailwind source (directives + custom components)
-output.css           Compiled, minified Tailwind CSS used by the pages
-tailwind.config.js   Theme: colours, fonts, content paths
-main.js              Mobile menu, figure lightbox, table-of-contents highlight
-fig-*.png            Figures from the project report
-favicon.svg          Site icon
-package.json         Build scripts
-.nojekyll            Tells GitHub Pages to serve files as-is
+├── index.html, architecture.html, build.html, testing.html,
+│   demo.html, code.html, journey.html, about.html      website pages
+├── assets/img/           figures from the project report
+├── assets/js/main.js     menu, figure viewer, "On this page" highlight
+├── assets/js/demo.js     Live Demo: loads Pyodide and runs ipl_chatbot/
+├── assets/js/web_bridge.py  small helper that calls the project from the page
+├── assets/js/code.js     Code page viewer
+├── src/input.css         Tailwind source
+├── dist/output.css       compiled Tailwind CSS (committed, so Pages needs no build)
+├── tailwind.config.js, package.json
+├── ipl_chatbot/          THE CHATBOT PROGRAM (see its README)
+├── ipl_chatbot.zip       download of ipl_chatbot/
+├── .github/workflows/tests.yml   runs the 36 tests on every push
+└── .nojekyll             tells GitHub Pages to serve files as they are
 ```
 
-## Working on the styles
+## Changing the styles
 
 ```bash
 npm install
-npm run dev     # rebuilds dist/output.css on every change
-npm run build   # minified production build
+npm run dev      # rebuild dist/output.css while editing
+npm run build    # minified build before you push
 ```
 
-`output.css` is committed so GitHub Pages can serve the site without a build step. Run `npm run build` before you push style changes.
+## Data and evidence
 
-## Deployment
+`ipl_chatbot/data/` holds the Kaggle "IPL Complete Dataset (2008–2024)", built from Cricsheet ball-by-ball data (see `ipl_chatbot/data/README.md`). The tests also use a small synthetic dataset (fictional teams) so every pipeline test has a known answer, and the real-data tests compare each answer with a hand-written SQL query.
 
-Hosted on GitHub Pages from the `main` branch, root folder (Settings → Pages → Deploy from a branch).
-
-Repository: https://github.com/Chatbot-data/IPL-chatbot-site
+The report's original evidence (36 tests, 11/12) came from the fixed-pattern DemoClient, which is still included (`LLM_PROVIDER=demo`). The current version adds the built-in question engine and the real data: 51 tests pass, and the evaluation scores 30/30 on real data and 12/12 on the test data. These evaluation questions were used while building the engine, so they show it works, not that every possible wording is understood.
 
 ---
 Mahanandi Reddy · MSc Computer Science · University of East London · 2026

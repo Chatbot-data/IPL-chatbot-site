@@ -1,2 +1,8 @@
 node_modules/
 .DS_Store
+__pycache__/
+*.pyc
+.venv/
+ipl_chatbot/ipl.db
+ipl_chatbot/logs/
+.pytest_cache/

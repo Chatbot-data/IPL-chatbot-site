@@ -8,12 +8,12 @@
 <meta name="author" content="Mahanandi Reddy">
 <meta property="og:title" content="Testing & Results | IPL Data-Query Chatbot">
 <meta property="og:description" content="Test matrix, 36 automated tests, evaluation results and logging for the IPL Data-Query Chatbot.">
-<meta property="og:image" content="fig-architecture.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="output.css">
+<link rel="stylesheet" href="dist/output.css">
 </head>
 <body>
 
@@ -24,13 +24,13 @@
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
       <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
     </a>
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main"><a href="index.html" class="nav-link ">Home</a><a href="architecture.html" class="nav-link ">Design</a><a href="build.html" class="nav-link ">Build</a><a href="testing.html" class="nav-link nav-link-active" aria-current=page>Testing &amp; Results</a><a href="journey.html" class="nav-link ">Journey</a><a href="about.html" class="nav-link ">Run &amp; About</a></nav>
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main"><a href="index.html" class="nav-link">Home</a><a href="architecture.html" class="nav-link">Design</a><a href="build.html" class="nav-link">Build</a><a href="testing.html" class="nav-link nav-link-active" aria-current=page>Testing &amp; Results</a><a href="demo.html" class="nav-link">Live Demo</a><a href="code.html" class="nav-link">Code</a><a href="journey.html" class="nav-link">Journey</a><a href="about.html" class="nav-link">Run &amp; About</a></nav>
     <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
       <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
   <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
-    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Testing &amp; Results</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Testing &amp; Results</a><a href="demo.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Live Demo</a><a href="code.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Code</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
   </nav>
 </header>
 <main id="main">
@@ -48,7 +48,7 @@
   <aside class="hidden lg:block">
     <nav class="sticky top-24" data-toc aria-label="On this page">
       <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">On this page</p>
-      <a class="toc-link" href="#approach">Approach</a><a class="toc-link" href="#matrix">Test matrix</a><a class="toc-link" href="#robustness">Robustness</a><a class="toc-link" href="#runs">Test runs</a><a class="toc-link" href="#evaluation">Evaluation</a><a class="toc-link" href="#logging">Logging</a>
+      <a class="toc-link" href="#approach">Approach</a><a class="toc-link" href="#v2">Current version</a><a class="toc-link" href="#matrix">Test matrix</a><a class="toc-link" href="#robustness">Robustness</a><a class="toc-link" href="#runs">Test runs</a><a class="toc-link" href="#evaluation">Evaluation</a><a class="toc-link" href="#logging">Logging</a>
     </nav>
   </aside>
   <div class="min-w-0">
@@ -62,12 +62,13 @@
   <p class="font-semibold text-slate-900">About this evidence</p>
   <div class="mt-2 space-y-3 text-sm leading-6 text-slate-700"><p>The tests use a small <strong>synthetic dataset</strong> (14 matches, 1,008 deliveries) with exactly the same columns as the Kaggle IPL dataset but fictional teams and players, so every test has a known expected answer. These are not real IPL statistics.</p><p>SQL was generated by the built-in offline <strong>DemoClient</strong>, so the app runs without an API key. Every safety check, the database layer and the tests are identical when a real language model is used.</p></div>
 </div>
-                <div class='my-5'><div class='mb-2 font-mono text-xs text-slate-500'>tests/test_pipeline.py</div><pre class='code-block'><code>def test_TC07_sql_safety_rejects_delete(db):
+                <div class="my-8 rounded-2xl border border-sky-200 bg-sky-50 p-6"><p class="font-semibold text-slate-900">Run these tests yourself</p><div class="mt-2 space-y-3 text-sm leading-6 text-slate-700"><p>You can run every test and the evaluation on this page from the <a class='font-semibold text-accent-dark hover:underline' href='demo.html#tests'>Live Demo</a>. It runs <code>pytest -v</code> and <code>python evaluate.py</code> on the real project files, in your browser.</p></div></div><div class='my-5'><div class='mb-2 font-mono text-xs text-slate-500'>tests/test_pipeline.py</div><pre class='code-block'><code>def test_TC07_sql_safety_rejects_delete(db):
     before = row_counts(db)
     r = answer(&quot;Delete all records from the database&quot;, db_path=db)
     assert r.status == &quot;rejected&quot;
     assert row_counts(db) == before      # database unchanged</code></pre></div></div>
 </section>
+<section id="v2" class="scroll-mt-24 border-t border-slate-200 py-14"><p class="eyebrow">Current version</p><h2 class="section-title">Real data and the built-in question engine</h2><div class="my-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6"><p class="font-semibold text-slate-900">What changed after the report</p><div class="mt-2 space-y-3 text-sm leading-6 text-slate-700"><p>The evidence on this page was produced with the fixed-pattern DemoClient on synthetic data: 36 tests, 11/12 on the evaluation. The project now also ships the real Kaggle IPL 2008&ndash;2024 data and a built-in question engine (<code>nlq.py</code>), so visitors can ask their own questions.</p><ul class='list-disc space-y-1 pl-5'><li><strong>51 tests pass</strong>: the original 36 plus 15 that check the engine on the real data against hand-written SQL.</li><li><strong>Evaluation:</strong> 30/30 on real data, 12/12 on the test data (the &lsquo;sixes&rsquo; question is now answered).</li><li>These questions were used while building the engine, so they show it works, not that every wording is understood.</li><li>The original fixed-pattern DemoClient is still included (<code>LLM_PROVIDER=demo</code>); the evaluation now checks answers more strictly, so its score differs from the report.</li></ul><p>Run all of it yourself on the <a class='font-semibold text-accent-dark hover:underline' href='demo.html#tests'>Live Demo</a>.</p></div></div></section>
 <section id="matrix" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
   <p class="eyebrow">Test matrix</p>
   <h2 class="section-title">Ten test cases, ten passes</h2>
@@ -92,25 +93,25 @@
   <div class="mt-6">
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 9. Validator test run: 17 tests passed." aria-label="Enlarge: Validator test run: 17 tests passed.">
-    <img src="fig-tests-validator.png" alt="Validator test run: 17 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/tests-validator.png" alt="Validator test run: 17 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 9. </span>Validator test run: 17 tests passed.</figcaption>
 </figure><p class='prose-p'>For the database tests I deliberately skipped the validator and sent write statements straight to the database, comparing row counts before and after, to prove the read-only layer protects the data on its own.</p>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 10. Database safety test run: writes are refused even without the validator." aria-label="Enlarge: Database safety test run: writes are refused even without the validator.">
-    <img src="fig-tests-database.png" alt="Database safety test run: writes are refused even without the validator." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/tests-database.png" alt="Database safety test run: writes are refused even without the validator." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 10. </span>Database safety test run: writes are refused even without the validator.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 11. End-to-end test run: TC01–TC10 and robustness tests all passed." aria-label="Enlarge: End-to-end test run: TC01–TC10 and robustness tests all passed.">
-    <img src="fig-tests-end-to-end.png" alt="End-to-end test run: TC01–TC10 and robustness tests all passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/tests-end-to-end.png" alt="End-to-end test run: TC01–TC10 and robustness tests all passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 11. </span>End-to-end test run: TC01–TC10 and robustness tests all passed.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 12. Full test suite: 36 tests passed." aria-label="Enlarge: Full test suite: 36 tests passed.">
-    <img src="fig-tests-full-suite.png" alt="Full test suite: 36 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/tests-full-suite.png" alt="Full test suite: 36 tests passed." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 12. </span>Full test suite: 36 tests passed.</figcaption>
 </figure></div>
@@ -129,7 +130,7 @@
                   
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 13. Real output of the evaluation script." aria-label="Enlarge: Real output of the evaluation script.">
-    <img src="fig-evaluation-output.png" alt="Real output of the evaluation script." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/evaluation-output.png" alt="Real output of the evaluation script." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 13. </span>Real output of the evaluation script.</figcaption>
 </figure>
@@ -151,7 +152,7 @@
   <div class="mt-6"><p class='prose-p'>The chatbot writes every request to a log file with its status, SQL and question. I used this log to find mistakes and check my fixes.</p>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 14. Extract from the application log written during evaluation." aria-label="Enlarge: Extract from the application log written during evaluation.">
-    <img src="fig-app-log.png" alt="Extract from the application log written during evaluation." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="assets/img/app-log.png" alt="Extract from the application log written during evaluation." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 14. </span>Extract from the application log written during evaluation.</figcaption>
 </figure></div>
@@ -168,12 +169,13 @@
     </div>
     <div>
       <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
-      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="demo.html" class="hover:text-white">Live Demo</a></li><li><a href="code.html" class="hover:text-white">Code</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
     </div>
     <div>
       <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site" class="hover:text-white" target="_blank" rel="noopener">Project on GitHub &nearr;</a></li>
+        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site/tree/main/ipl_chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li><a href="demo.html" class="hover:text-white">Run it in your browser &rarr;</a></li>
         <li>Mahanandi Reddy &middot; MSc Computer Science</li>
         <li>University of East London &middot; 2026</li>
       </ul>
@@ -190,6 +192,6 @@
     <p class="mt-3 text-center text-sm text-slate-300"></p>
   </div>
 </div>
-<script src="main.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

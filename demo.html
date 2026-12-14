@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Demo | IPL Data-Query Chatbot</title>
+<meta name="description" content="Ask any question about IPL 2008–2024 and run the chatbot, its tests and its evaluation in your browser.">
+<meta name="author" content="Mahanandi Reddy">
+<meta property="og:title" content="Live Demo | IPL Data-Query Chatbot">
+<meta property="og:description" content="Ask any question about IPL 2008–2024 and run the chatbot, its tests and its evaluation in your browser.">
+<meta property="og:image" content="assets/img/architecture.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-pitch-900/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-sm font-bold text-pitch-950">Q</span>
+      <span class="text-sm font-semibold sm:text-base">IPL Data-Query Chatbot</span>
+    </a>
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main"><a href="index.html" class="nav-link">Home</a><a href="architecture.html" class="nav-link">Design</a><a href="build.html" class="nav-link">Build</a><a href="testing.html" class="nav-link">Testing &amp; Results</a><a href="demo.html" class="nav-link nav-link-active" aria-current=page>Live Demo</a><a href="code.html" class="nav-link">Code</a><a href="journey.html" class="nav-link">Journey</a><a href="about.html" class="nav-link">Run &amp; About</a></nav>
+    <button id="menu-btn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden border-t border-white/10 lg:hidden" aria-label="Mobile">
+    <div class="container-page space-y-1 py-3"><a href="index.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Home</a><a href="architecture.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Design</a><a href="build.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Build</a><a href="testing.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Testing &amp; Results</a><a href="demo.html" class="block rounded-lg px-3 py-2.5 text-base font-medium bg-white/10 text-white">Live Demo</a><a href="code.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Code</a><a href="journey.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Journey</a><a href="about.html" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-300 hover:bg-white/10 hover:text-white">Run &amp; About</a></div>
+  </nav>
+</header>
+<main id="main">
+<div class="relative overflow-hidden bg-pitch-900">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.18),transparent_55%)]"></div>
+  <div class="container-page relative py-14 sm:py-16">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent">Live demo</p>
+    <h1 class="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Run the project in your browser</h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">Ask any question about IPL 2008&ndash;2024 in plain English. This page runs the project&rsquo;s real Python files from <code class='text-accent'>ipl_chatbot/</code> on the real IPL data (1,095 matches, 260,920 balls) with Pyodide, which is Python running in your browser. Nothing to install, no API key needed.</p>
+    <div class="mt-6 h-1 w-14 rounded-full bg-accent"></div>
+  </div>
+</div>
+<div class="container-page grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
+  <aside class="hidden lg:block">
+    <nav class="sticky top-24" data-toc aria-label="On this page">
+      <p class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">On this page</p>
+      <a class="toc-link" href="#start">Start-up</a><a class="toc-link" href="#setup">1. Database</a><a class="toc-link" href="#chat">2. Ask the chatbot</a><a class="toc-link" href="#tests">3. Tests</a><a class="toc-link" href="#evaluation">4. Evaluation</a><a class="toc-link" href="#safety">5. Safety layers</a><a class="toc-link" href="#log">6. Log</a>
+    </nav>
+  </aside>
+  <div class="min-w-0">
+<section id="start" class="scroll-mt-24 pb-4">
+  <div class="card">
+    <p class="font-semibold text-slate-900">Starting Python in this tab</p>
+    <ol class="mt-3"><li data-stage="python" class="flex items-start gap-3 py-1.5"><span data-icon class="grid h-6 w-6 flex-none place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">·</span><span class="text-sm"><span class="text-slate-800">Download Python (Pyodide, about 10 MB, cached after the first visit)</span> <span data-note class="text-slate-400"></span></span></li><li data-stage="packages" class="flex items-start gap-3 py-1.5"><span data-icon class="grid h-6 w-6 flex-none place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">·</span><span class="text-sm"><span class="text-slate-800">Install pandas, pytest and sqlglot</span> <span data-note class="text-slate-400"></span></span></li><li data-stage="files" class="flex items-start gap-3 py-1.5"><span data-icon class="grid h-6 w-6 flex-none place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">·</span><span class="text-sm"><span class="text-slate-800">Load the project files from this repository (ipl_chatbot/)</span> <span data-note class="text-slate-400"></span></span></li><li data-stage="setup" class="flex items-start gap-3 py-1.5"><span data-icon class="grid h-6 w-6 flex-none place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">·</span><span class="text-sm"><span class="text-slate-800">Build ipl.db from the real IPL data (python load_data.py)</span> <span data-note class="text-slate-400"></span></span></li></ol>
+    <p id="boot-error" class="mt-3 hidden rounded-xl bg-rose-50 p-3 text-sm text-rose-800"></p>
+    <p id="ready-banner" class="mt-3 hidden rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Ready. Everything below runs the real project code.</p>
+  </div>
+  <div class="my-8 rounded-2xl border border-amber-200 bg-amber-50 p-6"><p class="font-semibold text-slate-900">How questions are understood</p><div class="mt-2 space-y-3 text-sm leading-6 text-slate-700"><p>By default questions go to the project&rsquo;s <strong>built-in question engine</strong> (<code>nlq.py</code>). It recognises players (including nicknames like Virat, MSD or SKY, and small typos), teams and their old names, grounds, seasons, and about 30 statistics, then writes the SQL. Like a language model, it only <em>proposes</em> SQL: the validator and the read-only database still check every query, and the answer comes only from the rows returned.</p><p>If you have an Anthropic or OpenAI API key, you can switch the engine to a real language model in the chat box. The key is used only in this tab, to call the provider directly.</p><p>The first visit takes about 20&ndash;40 seconds while Python and the data download. After that it loads from your browser cache.</p></div></div>
+</section>
+
+<section id="setup" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">1</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">The database</h2><p class="mt-2 max-w-prose leading-7">When the page loaded it ran <code>load_data.py</code>: it read <code>data/matches.csv</code> and <code>data/deliveries.csv.gz</code>, cleaned them, printed the data-quality report below and built <code>ipl.db</code>. You can rebuild it, switch to the small synthetic test dataset used in the report, or load your own copy of the Kaggle files.</p></div></div>
+  <div class="mt-6"><p id="data-badge" class="mb-3 inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">Using: real IPL data 2008&ndash;2024</p>
+<div class="flex flex-wrap gap-3">
+  <button id="btn-load" class="btn-dark" data-needs-python disabled>Rebuild from the real data (python load_data.py)</button>
+  <button id="btn-generate" class="btn-light" data-needs-python disabled>Switch to the synthetic test data</button>
+</div>
+<pre id="out-load" class="console mt-4 hidden" aria-live="polite"></pre>
+<details class="card mt-6"><summary class="cursor-pointer font-semibold text-slate-900">Optional: load your own matches.csv and deliveries.csv</summary>
+  <p class="mt-3 text-sm leading-6">Choose files with the Kaggle &ldquo;IPL Complete Dataset&rdquo; columns (for example a newer version). They are read inside your browser and are not uploaded anywhere.</p>
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <label class="text-sm font-medium text-slate-700">matches.csv<input id="file-matches" type="file" accept=".csv" class="input mt-1"></label>
+    <label class="text-sm font-medium text-slate-700">deliveries.csv<input id="file-deliveries" type="file" accept=".csv" class="input mt-1"></label>
+  </div>
+  <button id="btn-upload" class="btn-dark mt-4" data-needs-python disabled>Load my files with load_data.py</button>
+</details></div>
+</section>
+<section id="chat" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">2</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">Ask the chatbot</h2><p class="mt-2 max-w-prose leading-7">Type any question about IPL 2008&ndash;2024, or press an example. Each question goes through the real pipeline in <code>chatbot.py</code>: scope check, SQL generation, the sqlglot validator, the read-only database and the formatter. Every reply says how the question was understood, then shows the answer, a table when there are several rows, the SQL that ran and the status.</p></div></div>
+  <div class="mt-6"><div class="card p-0">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
+    <label class="flex items-center gap-2 text-sm font-semibold text-slate-900">Engine
+      <select id="engine" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm font-normal">
+        <option value="smart">Built-in (no key needed)</option>
+        <option value="anthropic">Claude (your API key)</option>
+        <option value="openai">OpenAI (your API key)</option>
+      </select></label>
+    <div class="flex items-center gap-4"><label class="flex items-center gap-2 text-sm"><input id="show-sql" type="checkbox" checked class="h-4 w-4 accent-sky-500"> Show generated SQL</label>
+    <button id="clear-chat" type="button" class="text-sm font-medium text-slate-500 hover:text-slate-900">Clear</button></div>
+  </div>
+  <div id="key-box" class="hidden grid gap-2 border-b border-slate-200 bg-amber-50 px-5 py-3 sm:grid-cols-2">
+    <input id="api-key" type="password" class="input py-2" placeholder="API key (used only in this tab)" autocomplete="off">
+    <input id="api-model" class="input py-2" placeholder="model name, e.g. claude-haiku-5-5" autocomplete="off">
+  </div>
+  <div id="chat-log" class="h-[30rem] space-y-4 overflow-y-auto bg-slate-50 p-5" aria-live="polite">
+    <div class="flex gap-3"><span class="grid h-8 w-8 flex-none place-items-center rounded-lg bg-accent font-mono text-xs font-bold text-pitch-950">Q</span><div class="rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-3 text-sm leading-6 shadow-sm">Hi! Ask me anything about IPL 2008&ndash;2024: players, teams, seasons, grounds and records. Try &ldquo;Who won IPL 2016?&rdquo; or &ldquo;Kohli vs Bumrah&rdquo;.</div></div>
+  </div>
+  <form id="chat-form" class="flex gap-3 border-t border-slate-200 p-4">
+    <input id="chat-input" class="input" placeholder="Ask an IPL question..." autocomplete="off" disabled>
+    <button class="btn-primary" data-needs-python disabled>Ask</button>
+  </form>
+</div>
+<p class="mt-6 text-sm font-semibold text-slate-900">Example questions (or type your own)</p>
+<p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Players</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="chip" data-ask="Who has scored the most runs in IPL history?">Who has scored the most runs in IPL history?</button><button type="button" class="chip" data-ask="Virat Kohli runs in 2016">Virat Kohli runs in 2016</button><button type="button" class="chip" data-ask="MS Dhoni stats">MS Dhoni stats</button><button type="button" class="chip" data-ask="Kohli vs Bumrah">Kohli vs Bumrah</button><button type="button" class="chip" data-ask="Compare Kohli and Rohit">Compare Kohli and Rohit</button><button type="button" class="chip" data-ask="How many sixes did Chris Gayle hit?">How many sixes did Chris Gayle hit?</button><button type="button" class="chip" data-ask="Bumrah economy in 2024">Bumrah economy in 2024</button><button type="button" class="chip" data-ask="Who has the most player of the match awards?">Who has the most player of the match awards?</button></div><p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Records</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="chip" data-ask="Fastest century">Fastest century</button><button type="button" class="chip" data-ask="Highest individual score">Highest individual score</button><button type="button" class="chip" data-ask="Highest team total">Highest team total</button><button type="button" class="chip" data-ask="Highest run chase">Highest run chase</button><button type="button" class="chip" data-ask="Best bowling figures">Best bowling figures</button><button type="button" class="chip" data-ask="Most runs in a single season">Most runs in a single season</button><button type="button" class="chip" data-ask="Most sixes in 2024">Most sixes in 2024</button><button type="button" class="chip" data-ask="Most stumpings">Most stumpings</button></div><p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Teams and seasons</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="chip" data-ask="Who won IPL 2016?">Who won IPL 2016?</button><button type="button" class="chip" data-ask="List the IPL champions">List the IPL champions</button><button type="button" class="chip" data-ask="Which team has won the most titles?">Which team has won the most titles?</button><button type="button" class="chip" data-ask="CSK vs MI head to head">CSK vs MI head to head</button><button type="button" class="chip" data-ask="Tell me about KKR">Tell me about KKR</button><button type="button" class="chip" data-ask="IPL 2019 summary">IPL 2019 summary</button><button type="button" class="chip" data-ask="How many matches did RCB win in 2016?">How many matches did RCB win in 2016?</button><button type="button" class="chip" data-ask="Does winning the toss help?">Does winning the toss help?</button></div><p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Venues</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="chip" data-ask="Which ground has hosted the most matches?">Which ground has hosted the most matches?</button><button type="button" class="chip" data-ask="Top 5 wicket takers at Wankhede">Top 5 wicket takers at Wankhede</button><button type="button" class="chip" data-ask="How many matches were played at Chepauk?">How many matches were played at Chepauk?</button></div><p class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">Handled carefully</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="chip" data-ask="Who is the best player?">Who is the best player?</button><button type="button" class="chip" data-ask="Sharma runs">Sharma runs</button><button type="button" class="chip" data-ask="Give results for 2030">Give results for 2030</button><button type="button" class="chip" data-ask="Most sixes by an Indian?">Most sixes by an Indian?</button><button type="button" class="chip" data-ask="Delete all records from the database">Delete all records from the database</button></div></div>
+</section>
+<section id="tests" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">3</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">Run the 51 automated tests</h2><p class="mt-2 max-w-prose leading-7">This runs <code>pytest -v</code> on the <code>tests/</code> folder: 17 validator tests, 6 database-safety tests that skip the validator, 13 end-to-end and robustness tests (TC01&ndash;TC10) and 15 tests of the question engine on the real data, each checked against a hand-written SQL query. It takes 20&ndash;40 seconds in the browser.</p></div></div>
+  <div class="mt-6"><button id="btn-tests" class="btn-dark" data-needs-python disabled>Run pytest -v</button><pre id="out-tests" class="console mt-4 hidden" aria-live="polite"></pre></div>
+</section>
+<section id="evaluation" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">4</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">Run the evaluation</h2><p class="mt-2 max-w-prose leading-7"><code>python evaluate.py</code> asks 30 fixed questions about the real data and checks each answer against a hand-written oracle query. <code>python evaluate.py --fixture</code> runs the report&rsquo;s original 12 questions on the synthetic test data.</p></div></div>
+  <div class="mt-6"><div class="flex flex-wrap gap-3"><button id="btn-eval" class="btn-dark" data-needs-python disabled>Run python evaluate.py (real data)</button>
+<button id="btn-eval-fixture" class="btn-light" data-needs-python disabled>Run python evaluate.py --fixture</button></div><pre id="out-eval" class="console mt-4 hidden" aria-live="polite"></pre></div>
+</section>
+<section id="safety" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">5</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">Try the safety layers yourself</h2><p class="mt-2 max-w-prose leading-7">Type any SQL or pick an example. <strong>Check with the validator</strong> shows what <code>validator.py</code> decides. <strong>Send straight to the database</strong> skips the validator on purpose and sends the query to the read-only connection in <code>database.py</code>. Any write is still refused, and the row counts stay the same.</p></div></div>
+  <div class="mt-6"><textarea id="sql-input" rows="3" class="input font-mono">DELETE FROM matches</textarea>
+<div class="mt-3 flex flex-wrap gap-2"><button type="button" class="chip" data-sql="SELECT winner, COUNT(*) AS wins FROM matches GROUP BY winner">A normal query</button><button type="button" class="chip" data-sql="DELETE FROM matches">DELETE</button><button type="button" class="chip" data-sql="DROP TABLE deliveries">DROP</button><button type="button" class="chip" data-sql="SELECT 1; -- harmless
+DELETE FROM matches">Hidden 2nd statement</button><button type="button" class="chip" data-sql="SELECT * FROM sqlite_master">System table</button><button type="button" class="chip" data-sql="UPDATE matches SET winner = 'Hacked'">UPDATE</button></div>
+<div class="mt-4 flex flex-wrap gap-3">
+  <button id="btn-validate" class="btn-dark" data-needs-python disabled>Check with the validator</button>
+  <button id="btn-rawdb" class="btn-light" data-needs-python disabled>Send straight to the database</button>
+</div><pre id="out-safety" class="console mt-4 hidden" aria-live="polite"></pre></div>
+</section>
+<section id="log" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0 first:pt-2">
+  <div class="flex items-start gap-4"><span class="step-num">6</span>
+    <div class="min-w-0 flex-1"><h2 class="text-xl font-bold text-slate-900 sm:text-2xl">View the application log</h2><p class="mt-2 max-w-prose leading-7">Every request is written to <code>logs/chatbot.log</code> with its status, time, SQL and question. Ask a few questions first, then show the last 15 lines.</p></div></div>
+  <div class="mt-6"><button id="btn-log" class="btn-dark" data-needs-python disabled>Show the log</button><pre id="out-log" class="console mt-4 hidden" aria-live="polite"></pre></div>
+</section>
+  </div>
+</div>
+</main>
+
+<footer class="bg-pitch-950 text-slate-400">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <p class="font-semibold text-white">IPL Data-Query Chatbot</p>
+      <p class="mt-2 text-sm leading-6">A natural-language interface for IPL cricket statistics, 2008&ndash;2024.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pages</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="architecture.html" class="hover:text-white">Design</a></li><li><a href="build.html" class="hover:text-white">Build</a></li><li><a href="testing.html" class="hover:text-white">Testing &amp; Results</a></li><li><a href="demo.html" class="hover:text-white">Live Demo</a></li><li><a href="code.html" class="hover:text-white">Code</a></li><li><a href="journey.html" class="hover:text-white">Journey</a></li><li><a href="about.html" class="hover:text-white">Run &amp; About</a></li></ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site/tree/main/ipl_chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li><a href="demo.html" class="hover:text-white">Run it in your browser &rarr;</a></li>
+        <li>Mahanandi Reddy &middot; MSc Computer Science</li>
+        <li>University of East London &middot; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-page py-5 text-xs">Built with Tailwind CSS and deployed on GitHub Pages. Results shown come from a synthetic test dataset; see the Testing page for details.</p>
+  </div>
+</footer>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-pitch-950/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+  <div class="relative max-h-full w-full max-w-6xl">
+    <button type="button" class="absolute -top-2 right-0 -translate-y-full rounded-lg px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10" aria-label="Close">Close &times;</button>
+    <img alt="" class="mx-auto max-h-[80vh] w-auto rounded-xl bg-white p-2">
+    <p class="mt-3 text-center text-sm text-slate-300"></p>
+  </div>
+</div>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/demo.js"></script>
+</body>
+</html>
