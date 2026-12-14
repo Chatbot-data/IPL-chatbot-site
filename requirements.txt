@@ -1,0 +1,7 @@
+pandas>=2.0
+sqlglot>=25.0
+streamlit>=1.35
+pytest>=8.0
+# Optional, only needed for a real language model (LLM_PROVIDER=openai or anthropic)
+openai>=1.30
+anthropic>=0.30

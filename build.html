@@ -8,12 +8,12 @@
 <meta name="author" content="Mahanandi Reddy">
 <meta property="og:title" content="Build | IPL Data-Query Chatbot">
 <meta property="og:description" content="Technology stack, code structure, modules, data preparation and screenshots of the IPL Data-Query Chatbot.">
-<meta property="og:image" content="assets/img/architecture.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="fig-architecture.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dist/output.css">
+<link rel="stylesheet" href="output.css">
 </head>
 <body>
 
@@ -61,28 +61,28 @@
 <section id="structure" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
   <p class="eyebrow">Project structure</p>
   <h2 class="section-title">How the code is organised</h2>
-  <p class='lead'>Nine Python modules plus tests. All of it is in the <code>ipl_chatbot/</code> folder of this repository, and you can read every file on the <a class='font-semibold text-accent-dark hover:underline' href='code.html'>Code page</a>.</p>
-  <div class="mt-6"><div class='my-5'><pre class='code-block'><code>ipl_chatbot/
-├── app.py              Streamlit chat interface
-├── chatbot.py          End-to-end pipeline (question -&gt; answer)
-├── config.py           Paths, dataset scope, safety limits, LLM settings
-├── database.py         Read-only SQLite connection, authorizer, timeout
-├── evaluate.py         Fixed evaluation set with accuracy and timing
-├── formatter.py        Grounded answer wording
-├── llm.py              Prompt template, LLM clients, SQL extraction
-├── load_data.py        CSV -&gt; SQLite with data-quality report
-├── validator.py        Parser-based SQL validation
-├── requirements.txt
-├── pytest.ini
-├── data/
-│   ├── generate_fixture.py   Synthetic test dataset (Kaggle column layout)
-│   ├── matches.csv
-│   └── deliveries.csv
-└── tests/
-    ├── conftest.py           Test database and independent &quot;oracle&quot; queries
-    ├── test_validator.py     17 validator tests
-    ├── test_database.py      6 database-safety tests
-    └── test_pipeline.py      TC01–TC10 plus failure and injection tests</code></pre></div></div>
+  <p class='lead'>Nine Python modules plus tests. All of it is in the this repository folder of this repository, and you can read every file on the <a class='font-semibold text-accent-dark hover:underline' href='code.html'>Code page</a>.</p>
+  <div class="mt-6"><div class='my-5'><pre class='code-block'><code>IPL-chatbot-site/          (every file sits in the top folder)
+├── app.py                 Streamlit chat interface
+├── chatbot.py             End-to-end pipeline (question -&gt; answer)
+├── config.py              Paths, dataset scope, safety limits, engine settings
+├── database.py            Read-only SQLite connection, authorizer, timeout
+├── validator.py           Parser-based SQL validation
+├── nlq.py                 Built-in question engine (no API key needed)
+├── llm.py                 Prompt template, LLM clients, SQL extraction
+├── formatter.py           Grounded answer wording
+├── load_data.py           CSV -&gt; SQLite with data-quality report
+├── evaluate.py            Fixed evaluation sets
+├── generate_fixture.py    Synthetic test dataset (Kaggle column layout)
+├── matches.csv            Real IPL matches 2008–2024
+├── deliveries.csv.gz      Real ball-by-ball data (compressed)
+├── conftest.py            Test database and independent "oracle" queries
+├── test_validator.py      17 validator tests
+├── test_database.py       6 database-safety tests
+├── test_pipeline.py       TC01–TC10 plus failure and injection tests
+├── test_real_data.py      Question engine on the real data
+├── requirements.txt, pytest.ini
+└── *.html, output.css, main.js, demo.js, code.js, web_bridge.py, fig-*.png   the website</code></pre></div></div>
 </section>
 <section id="modules" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
   <p class="eyebrow">Module by module</p>
@@ -179,7 +179,7 @@ cols, rows = run_query(check.sql, db_path)</code></pre></div>
   <div class='my-5'><pre class='code-block'><code>TEAMS = [&quot;Team Alpha&quot;, &quot;Team Bravo&quot;, &quot;Team Charlie&quot;, &quot;Team Delta&quot;]
 if n == 6 and season == 2024:     # one no-result match (edge case)
     winner, result, margin = &quot;&quot;, &quot;no result&quot;, &quot;&quot;</code></pre></div>
-  <a href="code.html#data/generate_fixture.py" class="mt-1 inline-block text-sm font-semibold text-accent-dark hover:underline">Read the full generate_fixture.py &rarr;</a>
+  <a href="code.html#generate_fixture.py" class="mt-1 inline-block text-sm font-semibold text-accent-dark hover:underline">Read the full generate_fixture.py &rarr;</a>
 </article></div>
 </section>
 <section id="data" class="scroll-mt-24 border-t border-slate-200 py-14 first:border-t-0 first:pt-4">
@@ -194,7 +194,7 @@ if n == 6 and season == 2024:     # one no-result match (edge case)
 </div>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 5. Real output of the data generation and loading scripts." aria-label="Enlarge: Real output of the data generation and loading scripts.">
-    <img src="assets/img/data-loading-output.png" alt="Real output of the data generation and loading scripts." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-data-loading-output.png" alt="Real output of the data generation and loading scripts." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 5. </span>Real output of the data generation and loading scripts.</figcaption>
 </figure></div>
@@ -206,19 +206,19 @@ if n == 6 and season == 2024:     # one no-result match (edge case)
   <div class="mt-6">
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 6. Start screen: the dataset scope is shown, with example questions in the sidebar." aria-label="Enlarge: Start screen: the dataset scope is shown, with example questions in the sidebar.">
-    <img src="assets/img/app-start-screen.png" alt="Start screen: the dataset scope is shown, with example questions in the sidebar." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-app-start-screen.png" alt="Start screen: the dataset scope is shown, with example questions in the sidebar." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 6. </span>Start screen: the dataset scope is shown, with example questions in the sidebar.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 7. Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time." aria-label="Enlarge: Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time.">
-    <img src="assets/img/app-answers.png" alt="Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-app-answers.png" alt="Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 7. </span>Answered questions: an aggregation with a results table and a player statistic, each showing the validated SQL, status and response time.</figcaption>
 </figure>
 <figure class="my-8">
   <button type="button" class="figure-frame" data-zoom data-caption="Figure 8. Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request." aria-label="Enlarge: Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request.">
-    <img src="assets/img/app-controlled-responses.png" alt="Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
+    <img src="fig-app-controlled-responses.png" alt="Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request." loading="lazy" class="mx-auto h-auto w-full rounded-lg">
   </button>
   <figcaption class="figcap"><span class="font-semibold text-slate-700">Figure 8. </span>Controlled responses: clarification for an ambiguous question, a scope message for 2030, and a blocked DELETE request.</figcaption>
 </figure></div>
@@ -240,7 +240,7 @@ if n == 6 and season == 2024:     # one no-result match (edge case)
     <div>
       <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site/tree/main/ipl_chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
         <li><a href="demo.html" class="hover:text-white">Run it in your browser &rarr;</a></li>
         <li>Mahanandi Reddy &middot; MSc Computer Science</li>
         <li>University of East London &middot; 2026</li>
@@ -258,6 +258,6 @@ if n == 6 and season == 2024:     # one no-result match (edge case)
     <p class="mt-3 text-center text-sm text-slate-300"></p>
   </div>
 </div>
-<script src="assets/js/main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

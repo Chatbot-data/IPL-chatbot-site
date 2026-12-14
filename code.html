@@ -8,12 +8,12 @@
 <meta name="author" content="Mahanandi Reddy">
 <meta property="og:title" content="Code | IPL Data-Query Chatbot">
 <meta property="og:description" content="Read every source file of the IPL Data-Query Chatbot, or download the whole project.">
-<meta property="og:image" content="assets/img/architecture.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="fig-architecture.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dist/output.css">
+<link rel="stylesheet" href="output.css">
 </head>
 <body>
 
@@ -46,11 +46,11 @@
 <div class="container-page py-10">
   <div class="flex flex-wrap gap-3">
     <a href="ipl_chatbot.zip" class="btn-primary" download>Download the project (.zip)</a>
-    <a href="https://github.com/Chatbot-data/IPL-chatbot-site/tree/main/ipl_chatbot" target="_blank" rel="noopener" class="btn-light">Open the folder on GitHub &nearr;</a>
+    <a href="https://github.com/Chatbot-data/IPL-chatbot-site" target="_blank" rel="noopener" class="btn-light">Open the repository on GitHub &nearr;</a>
     <a href="demo.html" class="btn-light">Run it in the live demo &rarr;</a>
   </div>
   <div class="mt-8 grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-    <aside class="card h-max p-3 lg:sticky lg:top-24"><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Application</p><button type="button" class="file-tab" data-file="app.py" title="Streamlit chat interface">app.py</button><button type="button" class="file-tab" data-file="chatbot.py" title="End-to-end pipeline (question to answer)">chatbot.py</button><button type="button" class="file-tab" data-file="formatter.py" title="Grounded answer wording">formatter.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Language model and safety</p><button type="button" class="file-tab" data-file="nlq.py" title="Built-in question engine: understands the question and writes the SQL">nlq.py</button><button type="button" class="file-tab" data-file="llm.py" title="Prompt template, built-in / OpenAI / Anthropic clients, SQL extraction">llm.py</button><button type="button" class="file-tab" data-file="validator.py" title="Parser-based SQL validation (sqlglot)">validator.py</button><button type="button" class="file-tab" data-file="database.py" title="Read-only SQLite connection, authorizer, timeout">database.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Data</p><button type="button" class="file-tab" data-file="config.py" title="Paths, dataset scope, safety limits, LLM settings">config.py</button><button type="button" class="file-tab" data-file="load_data.py" title="CSV to SQLite with data-quality report">load_data.py</button><button type="button" class="file-tab" data-file="data/generate_fixture.py" title="Synthetic test dataset (Kaggle column layout)">data/generate_fixture.py</button><button type="button" class="file-tab" data-file="data/README.md" title="Where the real IPL data comes from and how it is cleaned">data/README.md</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Testing and evaluation</p><button type="button" class="file-tab" data-file="tests/conftest.py" title="Test database and independent oracle queries">tests/conftest.py</button><button type="button" class="file-tab" data-file="tests/test_validator.py" title="17 validator tests">tests/test_validator.py</button><button type="button" class="file-tab" data-file="tests/test_database.py" title="6 database-safety tests">tests/test_database.py</button><button type="button" class="file-tab" data-file="tests/test_pipeline.py" title="TC01–TC10 plus failure and injection tests">tests/test_pipeline.py</button><button type="button" class="file-tab" data-file="tests/test_real_data.py" title="15 question-engine tests on the real data">tests/test_real_data.py</button><button type="button" class="file-tab" data-file="evaluate.py" title="Fixed evaluation sets (30 real-data + 12 test-data questions)">evaluate.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Setup</p><button type="button" class="file-tab" data-file="requirements.txt" title="Python packages">requirements.txt</button><button type="button" class="file-tab" data-file="pytest.ini" title="pytest settings">pytest.ini</button></aside>
+    <aside class="card h-max p-3 lg:sticky lg:top-24"><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Application</p><button type="button" class="file-tab" data-file="app.py" title="Streamlit chat interface">app.py</button><button type="button" class="file-tab" data-file="chatbot.py" title="End-to-end pipeline (question to answer)">chatbot.py</button><button type="button" class="file-tab" data-file="formatter.py" title="Grounded answer wording">formatter.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Language model and safety</p><button type="button" class="file-tab" data-file="nlq.py" title="Built-in question engine: understands the question and writes the SQL">nlq.py</button><button type="button" class="file-tab" data-file="llm.py" title="Prompt template, built-in / OpenAI / Anthropic clients, SQL extraction">llm.py</button><button type="button" class="file-tab" data-file="validator.py" title="Parser-based SQL validation (sqlglot)">validator.py</button><button type="button" class="file-tab" data-file="database.py" title="Read-only SQLite connection, authorizer, timeout">database.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Data</p><button type="button" class="file-tab" data-file="config.py" title="Paths, dataset scope, safety limits, LLM settings">config.py</button><button type="button" class="file-tab" data-file="load_data.py" title="CSV to SQLite with data-quality report">load_data.py</button><button type="button" class="file-tab" data-file="generate_fixture.py" title="Synthetic test dataset (Kaggle column layout)">generate_fixture.py</button><button type="button" class="file-tab" data-file="DATA.md" title="Where the real IPL data comes from and how it is cleaned">DATA.md</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Testing and evaluation</p><button type="button" class="file-tab" data-file="conftest.py" title="Test database and independent oracle queries">conftest.py</button><button type="button" class="file-tab" data-file="test_validator.py" title="17 validator tests">test_validator.py</button><button type="button" class="file-tab" data-file="test_database.py" title="6 database-safety tests">test_database.py</button><button type="button" class="file-tab" data-file="test_pipeline.py" title="TC01–TC10 plus failure and injection tests">test_pipeline.py</button><button type="button" class="file-tab" data-file="test_real_data.py" title="15 question-engine tests on the real data">test_real_data.py</button><button type="button" class="file-tab" data-file="evaluate.py" title="Fixed evaluation sets (30 real-data + 12 test-data questions)">evaluate.py</button><p class="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 first:mt-0">Setup</p><button type="button" class="file-tab" data-file="requirements.txt" title="Python packages">requirements.txt</button><button type="button" class="file-tab" data-file="pytest.ini" title="pytest settings">pytest.ini</button></aside>
     <div class="min-w-0">
       <div class="card p-0">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
@@ -59,32 +59,31 @@
         </div>
         <div class="overflow-x-auto bg-pitch-950"><table class="w-full font-mono text-[12.5px] leading-6"><tbody id="code-body"></tbody></table></div>
       </div>
-      <div class="mt-8"><p class="eyebrow">Project structure</p><pre class="code-block mt-3">ipl_chatbot/
-├── app.py              Streamlit chat interface
-├── chatbot.py          End-to-end pipeline (question -> answer)
-├── config.py           Paths, dataset scope, safety limits, LLM settings
-├── database.py         Read-only SQLite connection, authorizer, timeout
-├── evaluate.py         Fixed evaluation set with accuracy and timing
-├── formatter.py        Grounded answer wording
-├── llm.py              Prompt template, LLM clients, SQL extraction
-├── nlq.py              Built-in question engine (no API key needed)
-├── load_data.py        CSV -> SQLite with data-quality report
-├── validator.py        Parser-based SQL validation
-├── requirements.txt
-├── pytest.ini
-├── data/
-│   ├── matches.csv           Real IPL matches 2008–2024
-│   ├── deliveries.csv.gz     Real ball-by-ball data (compressed)
-│   └── generate_fixture.py   Synthetic test dataset (Kaggle column layout)
-└── tests/
-    ├── conftest.py           Test database and independent "oracle" queries
-    ├── test_validator.py     17 validator tests
-    ├── test_database.py      6 database-safety tests
-    └── test_pipeline.py      TC01–TC10 plus failure and injection tests</pre></div>
+      <div class="mt-8"><p class="eyebrow">Project structure</p><pre class="code-block mt-3">IPL-chatbot-site/          (every file sits in the top folder)
+├── app.py                 Streamlit chat interface
+├── chatbot.py             End-to-end pipeline (question -&gt; answer)
+├── config.py              Paths, dataset scope, safety limits, engine settings
+├── database.py            Read-only SQLite connection, authorizer, timeout
+├── validator.py           Parser-based SQL validation
+├── nlq.py                 Built-in question engine (no API key needed)
+├── llm.py                 Prompt template, LLM clients, SQL extraction
+├── formatter.py           Grounded answer wording
+├── load_data.py           CSV -&gt; SQLite with data-quality report
+├── evaluate.py            Fixed evaluation sets
+├── generate_fixture.py    Synthetic test dataset (Kaggle column layout)
+├── matches.csv            Real IPL matches 2008–2024
+├── deliveries.csv.gz      Real ball-by-ball data (compressed)
+├── conftest.py            Test database and independent "oracle" queries
+├── test_validator.py      17 validator tests
+├── test_database.py       6 database-safety tests
+├── test_pipeline.py       TC01–TC10 plus failure and injection tests
+├── test_real_data.py      Question engine on the real data
+├── requirements.txt, pytest.ini
+└── *.html, output.css, main.js, demo.js, code.js, web_bridge.py, fig-*.png   the website</pre></div>
     </div>
   </div>
 </div>
-<script>window.FILE_DESCRIPTIONS = {"app.py":"Streamlit chat interface","chatbot.py":"End-to-end pipeline (question to answer)","formatter.py":"Grounded answer wording","nlq.py":"Built-in question engine: understands the question and writes the SQL","llm.py":"Prompt template, built-in / OpenAI / Anthropic clients, SQL extraction","validator.py":"Parser-based SQL validation (sqlglot)","database.py":"Read-only SQLite connection, authorizer, timeout","config.py":"Paths, dataset scope, safety limits, LLM settings","load_data.py":"CSV to SQLite with data-quality report","data/generate_fixture.py":"Synthetic test dataset (Kaggle column layout)","data/README.md":"Where the real IPL data comes from and how it is cleaned","tests/conftest.py":"Test database and independent oracle queries","tests/test_validator.py":"17 validator tests","tests/test_database.py":"6 database-safety tests","tests/test_pipeline.py":"TC01–TC10 plus failure and injection tests","tests/test_real_data.py":"15 question-engine tests on the real data","evaluate.py":"Fixed evaluation sets (30 real-data + 12 test-data questions)","requirements.txt":"Python packages","pytest.ini":"pytest settings"};</script>
+<script>window.FILE_DESCRIPTIONS = {"app.py":"Streamlit chat interface","chatbot.py":"End-to-end pipeline (question to answer)","formatter.py":"Grounded answer wording","nlq.py":"Built-in question engine: understands the question and writes the SQL","llm.py":"Prompt template, built-in / OpenAI / Anthropic clients, SQL extraction","validator.py":"Parser-based SQL validation (sqlglot)","database.py":"Read-only SQLite connection, authorizer, timeout","config.py":"Paths, dataset scope, safety limits, LLM settings","load_data.py":"CSV to SQLite with data-quality report","generate_fixture.py":"Synthetic test dataset (Kaggle column layout)","DATA.md":"Where the real IPL data comes from and how it is cleaned","conftest.py":"Test database and independent oracle queries","test_validator.py":"17 validator tests","test_database.py":"6 database-safety tests","test_pipeline.py":"TC01–TC10 plus failure and injection tests","test_real_data.py":"15 question-engine tests on the real data","evaluate.py":"Fixed evaluation sets (30 real-data + 12 test-data questions)","requirements.txt":"Python packages","pytest.ini":"pytest settings"};</script>
 </main>
 
 <footer class="bg-pitch-950 text-slate-400">
@@ -100,7 +99,7 @@
     <div>
       <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Project</p>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site/tree/main/ipl_chatbot" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
+        <li><a href="https://github.com/Chatbot-data/IPL-chatbot-site" class="hover:text-white" target="_blank" rel="noopener">Source code on GitHub &nearr;</a></li>
         <li><a href="demo.html" class="hover:text-white">Run it in your browser &rarr;</a></li>
         <li>Mahanandi Reddy &middot; MSc Computer Science</li>
         <li>University of East London &middot; 2026</li>
@@ -118,7 +117,7 @@
     <p class="mt-3 text-center text-sm text-slate-300"></p>
   </div>
 </div>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/code.js"></script>
+<script src="main.js"></script>
+<script src="code.js"></script>
 </body>
 </html>

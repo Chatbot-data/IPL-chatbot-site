@@ -6,3 +6,8 @@ __pycache__/
 ipl_chatbot/ipl.db
 ipl_chatbot/logs/
 .pytest_cache/
+ipl.db
+logs/
+fixture/
+__pycache__/
+.venv/
